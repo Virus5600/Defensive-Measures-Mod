@@ -41,6 +41,8 @@ public class ModEntityRenderers {
 		EntityRenderers.register(ModEntities.PELLET_TURRET, PelletTurretRenderer::new);
 		EntityRenderers.register(ModEntities.DIRT_TURRET, DirtTurretRenderer::new);
 
+		EntityRenderers.register(ModEntities.TREBUCHET_PLATFORM, TrebuchetPlatformRenderer::new);
+
 		// /////////// //
 		// PROJECTILES //
 		// /////////// //

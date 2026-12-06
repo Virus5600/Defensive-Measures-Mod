@@ -21,7 +21,7 @@ import java.util.Queue;
 import org.jspecify.annotations.NonNull;
 
 /**
- * @since 1.2.0-beta
+ * @since 1.1.0-beta
  * @author <a href="https://github.com/Virus5600">Virus5600</a>
  *
  * @version 1.0

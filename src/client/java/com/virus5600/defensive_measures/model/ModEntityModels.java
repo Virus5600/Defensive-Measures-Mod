@@ -11,6 +11,7 @@ import com.virus5600.defensive_measures.DefensiveMeasures;
 import com.virus5600.defensive_measures.model.entity.tier0.*;
 import com.virus5600.defensive_measures.model.entity.tier1.*;
 import com.virus5600.defensive_measures.model.entity.tier2.*;
+import com.virus5600.defensive_measures.model.entity.tier3.*;
 import com.virus5600.defensive_measures.model.projectiles.*;
 
 import java.util.Set;
@@ -43,6 +44,8 @@ public class ModEntityModels {
 	// v1.2.0-beta
 	public static final ModelLayerLocation PELLET_TURRET = registerMain("pellet_turret");
 	public static final ModelLayerLocation DIRT_TURRET = registerMain("dirt_turret");
+
+	public static final ModelLayerLocation TREBUCHET_PLATFORM = registerMain("trebuchet_platform");
 
 	// /////////// //
 	// PROJECTILES //
@@ -82,6 +85,7 @@ public class ModEntityModels {
 		// v1.2.0-beta
 		ModelLayerRegistry.registerModelLayer(PELLET_TURRET, PelletTurretModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(DIRT_TURRET, DirtTurretModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(TREBUCHET_PLATFORM, TrebuchetPlatformModel::createBodyLayer);
 
 		// /////////// //
 		// PROJECTILES //
