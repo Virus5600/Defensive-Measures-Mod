@@ -10,7 +10,7 @@ import com.virus5600.defensive_measures.model.entity.BaseTurretModel;
 import com.virus5600.defensive_measures.renderer.entity.state.BaseTurretRenderState;
 
 /**
- * @since 1.3.0-beta
+ * @since 1.2.0-beta
  * @author <a href="https://github.com/Virus5600">Virus5600</a>
  *
  * @version 1.0

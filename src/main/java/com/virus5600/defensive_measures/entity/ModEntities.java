@@ -12,6 +12,7 @@ import com.virus5600.defensive_measures.entity.projectiles.*;
 import com.virus5600.defensive_measures.entity.turrets.tier0.*;
 import com.virus5600.defensive_measures.entity.turrets.tier1.*;
 import com.virus5600.defensive_measures.entity.turrets.tier2.*;
+import com.virus5600.defensive_measures.entity.turrets.tier3.*;
 
 /**
  * Register and store all custom entities for the mod.
@@ -94,6 +95,15 @@ public class ModEntities extends EntityTypes {
 			.sized(0.55F, 0.55F)
 			.clientTrackingRange(16)
 			.eyeHeight(0.2925F)
+	);
+
+	public static final EntityType<TrebuchetPlatformEntity> TREBUCHET_PLATFORM = RegistryHelper.registerEntity(
+		"trebuchet_platform",
+		Builder.
+			of(TrebuchetPlatformEntity::new, MobCategory.MISC)
+			.sized(3F, 5F)
+			.clientTrackingRange(16)
+			.eyeHeight(3.625F)
 	);
 
 	// PROJECTILES //
@@ -214,5 +224,7 @@ public class ModEntities extends EntityTypes {
 		// v1.2.0-beta
 		FabricDefaultAttributeRegistry.register(ModEntities.PELLET_TURRET, PelletTurretEntity.setAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.DIRT_TURRET, DirtTurretEntity.setAttributes());
+
+		FabricDefaultAttributeRegistry.register(ModEntities.TREBUCHET_PLATFORM, TrebuchetPlatformEntity.setAttributes());
 	}
 }

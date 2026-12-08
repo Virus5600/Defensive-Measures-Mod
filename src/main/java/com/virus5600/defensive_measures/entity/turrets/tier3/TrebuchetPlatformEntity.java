@@ -1,9 +1,411 @@
 package com.virus5600.defensive_measures.entity.turrets.tier3;
 
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+
+import com.virus5600.defensive_measures._helper.RegistryHelper;
+import com.virus5600.defensive_measures.configs.BlockProjectileConfigManager;
+import com.virus5600.defensive_measures.configs.records.block.AttributeValues;
+import com.virus5600.defensive_measures.configs.records.block.EntityBlockAttributeIndex;
+import com.virus5600.defensive_measures.entity.ModEntities;
+import com.virus5600.defensive_measures.entity.TurretMaterial;
+import com.virus5600.defensive_measures.entity.ai.goal.ProjectileAttackGoal;
+import com.virus5600.defensive_measures.entity.projectiles.BlockProjectileEntity;
+import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
+import com.virus5600.defensive_measures.entity.turrets.interfaces.UsesBlockProjectile;
+import com.virus5600.defensive_measures.item.ModItems;
+import com.virus5600.defensive_measures.sound.ModSoundEvents;
+
+import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Represents the Trebuchet Platform entity.
  * <br><br>
- * A Trebuchet is a medieval siege engine that takes advantage of the gravity and the 
+ * A Trebuchet is a medieval siege engine that takes advantage of the gravity and how the uneven
+ * loading of a lever can be used to launch projectiles over long distances, providing long-range
+ * artillery support.
+ * <br><br>
+ * A trebuchet is typically used in siege warfare to break down the walls of a castle or fortress,
+ * and can also be used to launch projectiles over walls to attack enemies inside. In this mod's
+ * implementation, the trebuchet is placed on a platform that can be rotated to aim the trebuchet
+ * in different directions, providing a wide range of attack angles. The trebuchet can also be
+ * loaded with different types of blocks to create different types of projectiles, such as stone
+ * blocks, TNT blocks, or even a specialized block called {@link ArrowClusterBlock Arrow Cluster Block},
+ * which launches a cluster of arrows before dismantling itself into individual arrows once reaching
+ * the <a href="https://www.merriam-webster.com/dictionary/apogee">apogee</a> of its trajectory,
+ * allowing the arrows to rain down on enemies from above.
+ * <hr/>
+ * <b>Attributes:</b>
+ * <ul>
+ *     <li><b>Health:</b> 60</li>
+ *     <li><b>Base Damage:</b> 10</li>
+ *     <li><b>Base Pierce Level:</b> 1</li>
+ *     <li><b>Attack Cooldown:</b> 15 seconds</li>
+ *     <li><b>Attack Range:</b> 16-128 blocks</li>
+ *     <li><b>X Firing Arc:</b> ±360°</li>
+ *     <li><b>Y Firing Arc:</b> ±90°</li>
+ *     <li><b>Armor:</b> 2</li>
+ *     <li><b>Armor Toughness:</b> 2</li>
+ * </ul>
+ * <hr/>
+ * This entity implements the {@link UsesBlockProjectile} interface, which means it can use blocks
+ * as projectiles. In this case, it uses stone blocks as projectiles by default through the config
+ * file under {@code data/dm/configs/block-projectiles.json@entities/dm:trebuchet_platform}. While
+ * that is the default, it can be changed to use any other blocks by following the same format
+ * dictated by the documentation under {@link BlockProjectileConfigManager}.
+ *
+ * @see TurretEntity
+ * @see UsesBlockProjectile
+ * @see BlockProjectileConfigManager
+ *
+ * @since 1.2.0-beta
+ * @author <a href="https://github.com/Virus5600">Virus5600</a>
  */
-public class TrebuchetPlatformEntity {
+public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockProjectile {
+	private static final EntityDataAccessor<ItemStack> CURRENT_AMMO;
+
+	/**
+	 * Defines how many seconds the dirt turret should wait before shooting again.
+	 * The time is calculated in ticks and by default, it's 15 seconds <b>(20 ticks times 15 seconds)</b>.
+	 */
+	private static final int TOTAL_ATT_COOLDOWN = (int) (20 * 15);
+	private static final Map<Offsets, List<Vec3>> OFFSETS;
+	private static final Map<Item, SoundEvent> HEAL_SOUNDS;
+	private static final double[] DAMAGE;
+	private static final byte[] PIERCE_LEVELS;
+	/**
+	 * Contains all the items that can heal this entity.
+	 */
+	protected static final Map<Item, Float> healables;
+	/**
+	 * Contains all the items that can give effect to this entity
+	 */
+	protected static final Map<Item, List<Object[]>> effectSource;
+
+	private Item currentAmmo = Items.DIRT;
+	private AttributeValues currentAmmoAttr = AttributeValues.DEFAULT;
+
+	// //////////// //
+	// CONSTRUCTORS //
+	// //////////// //
+	public TrebuchetPlatformEntity(EntityType<? extends Mob> entityType, Level world) {
+		super(entityType, world, TurretMaterial.WOOD, ModEntities.BLOCK_PROJECTILE, ModItems.TREBUCHET_PLATFORM);
+	}
+
+	// //////////// //
+	// INITIALIZERS //
+	// //////////// //
+
+	@Override
+	protected void defineSynchedData(SynchedEntityData.@NonNull Builder builder) {
+		super.defineSynchedData(builder);
+
+		if (this.currentAmmo == null) {
+			this.currentAmmo = Items.STONE;
+		}
+
+		builder.define(CURRENT_AMMO, this.currentAmmo.getDefaultInstance());
+	}
+
+	@Override
+	protected void registerGoals() {
+		// Goal instances
+		this.attackGoal = new ProjectileAttackGoal(this, 0, TOTAL_ATT_COOLDOWN, this.getMaxAttackRange(), this.getMinAttackRange());
+
+		// Set the standard goals
+		super.registerGoals();
+	}
+
+	public static AttributeSupplier.Builder setAttributes() {
+		TurretEntity.setTurretMaxHealth(60);
+		TurretEntity.setTurretMaxRange(128 + ModEntities.TREBUCHET_PLATFORM.getDimensions().eyeHeight());
+
+		return TurretEntity.setAttributes();
+	}
+
+	// /////////////// //
+	// PROCESS METHODS //
+	// /////////////// //
+
+	@Override
+	protected <P extends Projectile> void onProjectileCreateCallback(P projectile, boolean postCreation) {
+		if (projectile instanceof BlockProjectileEntity bpe) {
+			bpe.setBlockId(this.currentAmmo)
+				.setAttributes(this.currentAmmoAttr);
+		}
+	}
+
+	@Override
+	public void performRangedAttack(@NonNull LivingEntity target, float pullProgress) {
+		TurretProjectileVelocity velocityData = this.getProjectileVelocityData(target);
+
+		super.shootAt(velocityData);
+	}
+
+	@Override
+	public @NonNull InteractionResult mobInteract(Player player, @NonNull InteractionHand hand) {
+		ItemStack usedItemStack = player.getItemInHand(hand);
+		Item usedItem = usedItemStack.getItem();
+
+		if (this.isHealableItem(usedItem)) {
+			this.setHealSound(HEAL_SOUNDS.get(usedItem));
+		}
+
+		if (this.isValidAmmo(usedItem) && player.isCrouching()) {
+			if (usedItem != this.getCurrentAmmo() && this.updateCurrentAmmo(usedItem)) {
+				if (!player.isCreative()) {
+					usedItemStack.setCount(usedItemStack.getCount() - 1);
+				}
+			}
+
+			return InteractionResult.SUCCESS;
+		}
+
+		return super.mobInteract(player, hand);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+
+		if (this.level().isClientSide()) {
+			this.updateAnimations();
+		}
+	}
+
+	// /////////////////// //
+	// GETTERS AND SETTERS //
+	// /////////////////// //
+
+	@Override
+	public int getMaxHeadXRot() {
+		return 0;
+	}
+
+	@Override @Nullable
+	protected SoundEvent getHurtSound(@NonNull DamageSource source) {
+		// TODO: Add a custom hurt sound for the trebuchet platform
+		return ModSoundEvents.TURRET_BALLISTA_HURT;
+	}
+
+	@Override @Nullable
+	protected SoundEvent getDeathSound() {
+		// TODO: Add a custom death sound for the trebuchet platform
+		return ModSoundEvents.TURRET_BALLISTA_DESTROYED;
+	}
+
+	@Override
+	public ItemStack getEntityItem() {
+		return new ItemStack(ModItems.TREBUCHET_PLATFORM);
+	}
+
+	@Override
+	public SoundEvent getEntityRemoveSound() {
+		return ModSoundEvents.TURRET_REMOVED_WOOD;
+	}
+
+	// //////////////////////// //
+	// ABSTRACT IMPLEMENTATIONS //
+	// //////////////////////// //
+
+	// TurretEntity //
+
+	/**
+	 * {@inheritDoc}
+	 * @see {@code TrebuchetPlatformAnimation#ANIM_TREBUCHET_PLATFORM_DEATH}
+	 */
+	protected int getDeathAnimDuration() {
+		return (int) (2.5F * 20);
+	}
+
+	protected List<Vec3> getTurretProjectileSpawn() {
+		return OFFSETS.get(Offsets.SLING_RELEASE);
+	}
+
+	public TurretProjectileVelocity getProjectileVelocityData(LivingEntity target) {
+		float dist = (float) this.position()
+			.distanceTo(target.position());
+
+		return TurretProjectileVelocity
+			.init(this)
+			.setLaunchAngle(45 + (dist * 0.125f))
+			.setVelocity(target)
+			.setParabolic(true);
+	}
+
+	public double getProjectileDamage() {
+		this.updateCurrentAmmo(this.currentAmmo);
+
+		return DAMAGE[this.getTrackedLevel() - 1] + this.currentAmmoAttr.damage();
+	}
+
+	public byte getProjectilePierceLevel() {
+		this.updateCurrentAmmo(this.currentAmmo);
+
+		return (byte) (PIERCE_LEVELS[this.getTrackedLevel() - 1] + this.currentAmmoAttr.piercing());
+	}
+
+	public int getTotalAttCooldown() {
+		return TOTAL_ATT_COOLDOWN;
+	}
+
+	// //////////// //
+	// OVERRIDABLES //
+	// //////////// //
+
+	@Override
+	protected int getSetupAnimDuration() {
+		return (int) (12F * 20);
+	}
+
+	@Override
+	protected int getTeardownAnimDuration() {
+		return (int) (12F * 20);
+	}
+
+	// ///////////////////////// //
+	// INTERFACE IMPLEMENTATIONS //
+	// ///////////////////////// //
+
+	// UsesBlockProjectile //
+
+	@Override
+	public Item getCurrentAmmo() {
+		return this.currentAmmo;
+	}
+
+	@Override
+	public boolean updateCurrentAmmo(Item item) {
+		if (this.level().isClientSide() && !this.isValidAmmo(item)) {
+			return false;
+		}
+
+		EntityBlockAttributeIndex attrIndex = BlockProjectileConfigManager.getConfigForEntity(this.getType());
+		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(this.currentAmmo).toString());
+
+		if (this.currentAmmoAttr.equals(ammoAttr)) {
+			return false;
+		}
+
+		this.currentAmmo = item;
+		this.entityData.set(CURRENT_AMMO, this.currentAmmo.getDefaultInstance());
+		this.currentAmmoAttr = ammoAttr;
+
+		return true;
+	}
+
+	@Override
+	public TurretEntity getTurretEntity() {
+		return null;
+	}
+
+	// /////////////////////////////// //
+	// CUSTOM DATA READING AND WRITING //
+	// /////////////////////////////// //
+
+	@Override
+	public void readAdditionalSaveData(@NonNull ValueInput view) {
+		super.readAdditionalSaveData(view);
+
+		view.read("current_ammo", ItemStack.CODEC)
+			.ifPresent(stack -> this.updateCurrentAmmo(stack.getItem()));
+	}
+
+	@Override
+	public void addAdditionalSaveData(@NonNull ValueOutput view) {
+		super.addAdditionalSaveData(view);
+
+		ItemStack currentAmmoStack = new ItemStack(this.currentAmmo);
+		currentAmmoStack.setCount(1);
+
+		view.store("current_ammo", ItemStack.CODEC, currentAmmoStack);
+	}
+
+	// /////////////////// //
+	// LOCAL CLASSES/ENUMS //
+	// /////////////////// //
+
+	public enum Offsets {
+		SLING_RELEASE
+	}
+
+	// ///////////////// //
+	// STATIC INITIALIZE //
+	// ///////////////// //
+
+	static {
+		CURRENT_AMMO = SynchedEntityData.defineId(TrebuchetPlatformEntity.class, EntityDataSerializers.ITEM_STACK);
+
+		DAMAGE = new double[] {
+			10,
+			15,
+			25
+		};
+
+		PIERCE_LEVELS = new byte[] {
+			1,
+			1,
+			2
+		};
+
+		OFFSETS = Map.of(
+			Offsets.SLING_RELEASE, List.of(
+				new Vec3(0, -0.25, 0.5)
+			)
+		);
+
+		// HEAL SOUNDS
+		HEAL_SOUNDS = new HashMap<>();
+		HEAL_SOUNDS.put(Items.IRON_NUGGET, ModSoundEvents.TURRET_REPAIR_METAL);
+		HEAL_SOUNDS.put(Items.IRON_INGOT, ModSoundEvents.TURRET_REPAIR_METAL);
+		HEAL_SOUNDS.put(Items.STICK, ModSoundEvents.TURRET_REPAIR_WOOD);
+		HEAL_SOUNDS.put(Items.STRING, ModSoundEvents.LEAD_TIED);
+
+		final List<Item> WOODS = new ArrayList<>(TurretEntity.PLANKS.stream().toList());
+		WOODS.addAll(TurretEntity.LOGS);
+		WOODS.forEach(item -> HEAL_SOUNDS.put(item, ModSoundEvents.TURRET_REPAIR_WOOD));
+
+		healables = new HashMap<>();
+		healables.put(Items.IRON_NUGGET, 5.0f);
+		healables.put(Items.IRON_INGOT, 10.0f);
+		healables.put(Items.STICK, 1.0f);
+		healables.put(Items.STRING, 1.0f);
+
+		TurretEntity.PLANKS.forEach(item -> healables.put(item, 2.5f));
+		TurretEntity.LOGS.forEach(item -> healables.put(item, 20.0f));
+
+		effectSource = new HashMap<>();
+		effectSource.put(Items.IRON_BLOCK, List.<Object[]>of(
+			new Object[] {MobEffects.RESISTANCE, 30, 2}
+		));
+		TurretEntity.LOGS.forEach(item -> effectSource.put(
+			item,
+			List.<Object[]>of(new Object[] {MobEffects.ABSORPTION, 60, 0})
+		));
+	}
 }

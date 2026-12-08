@@ -25,6 +25,7 @@ import com.virus5600.defensive_measures.item.turrets.tier_1.mg_turret.*;
 import com.virus5600.defensive_measures.item.turrets.tier_2.aa_turret.*;
 import com.virus5600.defensive_measures.item.turrets.tier_2.flame_turret.*;
 import com.virus5600.defensive_measures.item.turrets.tier_2.missile_turret.*;
+import com.virus5600.defensive_measures.item.turrets.tier_3.trebuchet_platform.*;
 
 import java.util.Arrays;
 import java.util.function.BiFunction;
@@ -101,6 +102,9 @@ public class ModItems {
 	// TIER 0 TURRET
 	public final static Item PELLET_TURRET = registerItem("pellet_turret", ModEntities.PELLET_TURRET, PelletTurretItem::new);
 	public final static Item DIRT_TURRET = registerItem("dirt_turret", ModEntities.DIRT_TURRET, DirtTurretItem::new);
+
+	// TREBUCHET PLATFORM
+	public final static Item TREBUCHET_PLATFORM = registerItem("trebuchet_platform", ModEntities.TREBUCHET_PLATFORM, TrebuchetPlatformItem::new);
 
 	// ////////// //
 	// EQUIPMENTS //

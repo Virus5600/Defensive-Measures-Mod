@@ -139,4 +139,78 @@ public class CommonTurretAnimation {
 			))
 			.build();
 	}
+
+	/**
+	 * Creates a short, damped translational vibration animation for when a turret or siege weapon
+	 * is jammed or obstructed (e.g., insufficient clearance).
+	 * <br><br>
+	 * Defaults to a {@code 0.5F}-second mechanical shudder with a peak horizontal offset of
+	 * {@code 0.75F} model pixels.
+	 *
+	 * @param root the root model part
+	 *
+	 * @return the animation definition
+	 *
+	 * @see #createVibrateAnimation(ModelPart, float, float)
+	 */
+	public static AnimationDefinition createVibrateAnimation(ModelPart root) {
+		return createVibrateAnimation(root, 0.5F, 0.75F);
+	}
+
+	/**
+	 * Creates a damped translational vibration animation for when a turret or siege weapon is jammed
+	 * or obstructed, procedurally generating keyframes at a fixed oscillation rate so longer
+	 * durations maintain a crisp, consistent shudder speed.
+	 *
+	 * @param root        the root model part
+	 * @param duration    the total duration of the vibration (in seconds)
+	 * @param maxOffsetPx the initial peak horizontal displacement of the shudder (in model pixels, 16px = 1 block)
+	 *
+	 * @return the animation definition
+	 */
+	public static AnimationDefinition createVibrateAnimation(ModelPart root, float duration, float maxOffsetPx) {
+		ModelPartExtensions rootExt = ((ModelPartExtensions) (Object) root);
+		String firstBone = "root";
+
+		if (rootExt != null) {
+			List<String> rootChildrenNames = rootExt.dm$getChildrenNames();
+
+			if (rootChildrenNames.contains("base")) {
+				firstBone = "base";
+			}
+		}
+
+		// 1 tick (20 Hz) per jolt keeps frequency constant regardless of duration
+		float stepSeconds = 0.05F;
+		float safeDuration = Math.max(0.1F, duration);
+		float offset = Math.abs(maxOffsetPx);
+		int steps = Math.max(2, Math.round(safeDuration / stepSeconds));
+
+		Keyframe[] keyframes = new Keyframe[steps + 1];
+		keyframes[0] = new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR);
+
+		for (int i = 1; i < steps; i++) {
+			float time = i * stepSeconds;
+			// Normalized progress through the animation (0.0 to 1.0)
+			float progress = time / safeDuration;
+			// Quadratic decay to zero for the offset (damping)
+			float damping = (1.0F - progress) * (1.0F - progress);
+			// Alternate left/right for each step
+			float direction = (i % 2 == 1) ? 1.0F : -1.0F;
+
+			float x = direction * offset * damping;
+			// Alternate up/down for each step
+			float y = (i % 2 == 1) ? (offset * 0.25F * damping) : 0.0F;
+			float z = -direction * (offset * 0.65F) * damping;
+
+			keyframes[i] = new Keyframe(time, KeyframeAnimations.posVec(x, y, z), AnimationChannel.Interpolations.LINEAR);
+		}
+
+		// Guarantee exact return to origin at the end of the clip
+		keyframes[steps] = new Keyframe(safeDuration, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR);
+
+		return AnimationDefinition.Builder.withLength(safeDuration)
+			.addAnimation(firstBone, new AnimationChannel(AnimationChannel.Targets.POSITION, keyframes))
+			.build();
+	}
 }

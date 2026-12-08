@@ -159,7 +159,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 	protected static float MAX_HEALTH = 20.0F;
 
 	/**
-	 * The maximum health of this turret entity. Change this value using the {@link #setTurretMaxRange(float)}
+	 * The maximum range of this turret entity. Change this value using the {@link #setTurretMaxRange(float)}
 	 * method before calling the {@link TurretEntity#setAttributes()} method to set the max range
 	 * of this entity properly.
 	 *
@@ -1925,6 +1925,14 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 		) + this.getEyeHeight();
 	}
 
+	/**
+	 * The minimum attack range of this turret. This is the minimum distance that an entity must be
+	 * from the turret in order for it to attack. The default value is {@code 0.1f} to allow even
+	 * the closest entities to be attacked. This value can be overridden to increase the minimum
+	 * distance required for the turret to attack.
+	 *
+	 * @return {@code float} The minimum attack range of this turret.
+	 */
 	public float getMinAttackRange() {
 		return 0.1f;
 	}

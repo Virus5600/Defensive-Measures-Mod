@@ -7,6 +7,7 @@ import com.virus5600.defensive_measures.entity.ModEntities;
 import com.virus5600.defensive_measures.renderer.entity.tier0.*;
 import com.virus5600.defensive_measures.renderer.entity.tier1.*;
 import com.virus5600.defensive_measures.renderer.entity.tier2.*;
+import com.virus5600.defensive_measures.renderer.entity.tier3.*;
 import com.virus5600.defensive_measures.renderer.projectiles.*;
 
 /**
