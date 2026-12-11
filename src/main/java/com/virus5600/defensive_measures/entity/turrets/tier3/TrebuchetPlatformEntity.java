@@ -3,6 +3,7 @@ package com.virus5600.defensive_measures.entity.turrets.tier3;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -12,8 +13,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,6 +27,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import com.virus5600.defensive_measures._helper.RegistryHelper;
+import com.virus5600.defensive_measures._util.MathUtil;
 import com.virus5600.defensive_measures.configs.BlockProjectileConfigManager;
 import com.virus5600.defensive_measures.configs.records.block.AttributeValues;
 import com.virus5600.defensive_measures.configs.records.block.EntityBlockAttributeIndex;
@@ -93,7 +98,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	 * Defines how many seconds the dirt turret should wait before shooting again.
 	 * The time is calculated in ticks and by default, it's 15 seconds <b>(20 ticks times 15 seconds)</b>.
 	 */
-	private static final int TOTAL_ATT_COOLDOWN = (int) (20 * 15);
+	private static final int TOTAL_ATT_COOLDOWN = (int) (20.0 * 15);
 	private static final Map<Offsets, List<Vec3>> OFFSETS;
 	private static final Map<Item, SoundEvent> HEAL_SOUNDS;
 	private static final double[] DAMAGE;
@@ -107,7 +112,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	 */
 	protected static final Map<Item, List<Object[]>> effectSource;
 
-	private Item currentAmmo = Items.DIRT;
+	private Item currentAmmo = Items.STONE;
 	private AttributeValues currentAmmoAttr = AttributeValues.DEFAULT;
 
 	// //////////// //
@@ -115,11 +120,20 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	// //////////// //
 	public TrebuchetPlatformEntity(EntityType<? extends Mob> entityType, Level world) {
 		super(entityType, world, TurretMaterial.WOOD, ModEntities.BLOCK_PROJECTILE, ModItems.TREBUCHET_PLATFORM);
+
+		this.addHealables(healables)
+			.addEffectSource(effectSource)
+			.setShootSound(ModSoundEvents.TURRET_PELLET_SHOOT);
 	}
 
 	// //////////// //
 	// INITIALIZERS //
 	// //////////// //
+
+	@Override
+	protected boolean targetPredicate(LivingEntity target, ServerLevel world) {
+		return target instanceof Enemy;
+	}
 
 	@Override
 	protected void defineSynchedData(SynchedEntityData.@NonNull Builder builder) {
@@ -139,6 +153,18 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 		// Set the standard goals
 		super.registerGoals();
+
+		// Disables the rotation limit check for the attack goal, allowing the turret to target entities outside of its rotation limits.
+		this.attackGoal.checkRotationLimit = false;
+	}
+
+	@Override
+	protected NearestAttackableTargetGoal<?> getActiveTargetGoal() {
+		return new NearestAttackableTargetGoal<>(
+			this, Mob.class, 10,
+			false, false,
+			this::targetPredicate
+		);
 	}
 
 	public static AttributeSupplier.Builder setAttributes() {
@@ -176,7 +202,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 			this.setHealSound(HEAL_SOUNDS.get(usedItem));
 		}
 
-		if (this.isValidAmmo(usedItem) && player.isCrouching()) {
+		if (usedItem instanceof BlockItem && player.isCrouching()) {
 			if (usedItem != this.getCurrentAmmo() && this.updateCurrentAmmo(usedItem)) {
 				if (!player.isCreative()) {
 					usedItemStack.setCount(usedItemStack.getCount() - 1);
@@ -229,6 +255,16 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		return ModSoundEvents.TURRET_REMOVED_WOOD;
 	}
 
+	/**
+	 * Sets the minimum attack range of the Trebuchet Platform to 16 blocks.
+	 *
+	 * @return the minimum attack range of the Trebuchet Platform, which is 16 blocks.
+	 */
+	@Override
+	public float getMinAttackRange() {
+		return 16;
+	}
+
 	// //////////////////////// //
 	// ABSTRACT IMPLEMENTATIONS //
 	// //////////////////////// //
@@ -251,11 +287,28 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		float dist = (float) this.position()
 			.distanceTo(target.position());
 
+		float maxRange = this.getMaxAttackRange();
+		float minRange = this.getMinAttackRange();
+
+		float launchAngle;
+
+		try {
+			launchAngle = (float) MathUtil.getArtilleryAngle(
+				45, 75,
+				minRange, maxRange,
+				dist
+			);
+		} catch (IllegalArgumentException e) {
+			launchAngle = 45f;
+		}
+
 		return TurretProjectileVelocity
 			.init(this)
-			.setLaunchAngle(45 + (dist * 0.125f))
+			.setParabolic(true)
+			.setLaunchAngle(launchAngle)
 			.setVelocity(target)
-			.setParabolic(true);
+			.setUncertainty(0.05f)
+			;
 	}
 
 	public double getProjectileDamage() {
@@ -306,7 +359,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		}
 
 		EntityBlockAttributeIndex attrIndex = BlockProjectileConfigManager.getConfigForEntity(this.getType());
-		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(this.currentAmmo).toString());
+		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(item).toString());
 
 		if (this.currentAmmoAttr.equals(ammoAttr)) {
 			return false;
@@ -321,7 +374,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 	@Override
 	public TurretEntity getTurretEntity() {
-		return null;
+		return this;
 	}
 
 	// /////////////////////////////// //
@@ -375,7 +428,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 		OFFSETS = Map.of(
 			Offsets.SLING_RELEASE, List.of(
-				new Vec3(0, -0.25, 0.5)
+				new Vec3(0, 8, -0.5)
 			)
 		);
 

@@ -167,7 +167,7 @@ public class FlameTurretEntity extends TurretEntity implements LoopableShootingS
 	@Override
 	protected NearestAttackableTargetGoal<?> getActiveTargetGoal() {
 		return new NearestAttackableTargetGoal<>(
-			this, Mob.class, 80,
+			this, Mob.class, 4,
 			true, false,
 			this::targetPredicate
 		);

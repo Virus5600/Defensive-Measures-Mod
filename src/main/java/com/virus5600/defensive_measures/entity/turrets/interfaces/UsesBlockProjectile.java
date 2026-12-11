@@ -45,6 +45,12 @@ public interface UsesBlockProjectile {
 	 */
 	Map<Identifier, TagKey<Item>> ALLOWED_ITEMS_CACHE = Maps.newHashMap();
 
+	/**
+	 * A cache that maps turret entity identifiers to their corresponding disallowed item tags. This
+	 * cache is used to avoid recomputing the same values multiple times during gameplay.
+	 */
+	Map<Identifier, TagKey<Item>> BLACKLISTED_ITEMS_CACHE = Maps.newHashMap();
+
 	// ///////////////// //
 	// INTERFACE METHODS //
 	// ///////////////// //
@@ -124,6 +130,47 @@ public interface UsesBlockProjectile {
 	}
 
 	/**
+	 * Gets the item tag representing the disallowed (ammo) items that this turret can't use to
+	 * fire a block projectile. This method caches the restricted items for each turret entity type
+	 * to avoid recomputing the same values multiple times during gameplay.
+	 * <br><br>
+	 * The tag key for the disallowed items is generated based on the turret entity's identifier,
+	 * following the format: {@code turret_item_ammo/<turret_id>_blacklisted_ammo}. For example, if
+	 * the turret entity's identifier is {@code defensive_measures:ballista_turret}, the tag key
+	 * will be {@code turret_item_ammo/ballista_turret_blacklisted_ammo}.
+	 *
+	 * @return The item tag representing the disallowed (ammo) items for this turret.
+	 *
+	 * @implNote When overriding this method, it is recommended to retain the caching behavior to
+	 * ensure optimal performance. If the disallowed items are dynamic and can change during
+	 * gameplay, consider implementing a mechanism to invalidate the cache when necessary.
+	 */
+	@Nullable
+	default TagKey<Item> getBlacklistedItems() {
+		if (this instanceof TurretEntity turret) {
+			Identifier turretId = BuiltInRegistries.ENTITY_TYPE
+				.getKey(turret.getType());
+
+			if (BLACKLISTED_ITEMS_CACHE.containsKey(turretId)) {
+				return BLACKLISTED_ITEMS_CACHE.get(turretId);
+			}
+
+			String tagKey = "turret_item_ammo/" + turretId.getPath() + "_blacklisted_ammo";
+			BLACKLISTED_ITEMS_CACHE.putIfAbsent(
+				turretId,
+				RegistryHelper.createItemTagKey(
+					turretId.getNamespace(),
+					tagKey
+				)
+			);
+
+			return BLACKLISTED_ITEMS_CACHE.get(turretId);
+		}
+
+		return null;
+	}
+
+	/**
 	 * Checks if the given item is a valid ammo item for this turret entity. This method
 	 * uses the {@link #getAllowedItems()} method to determine if the item is allowed as ammo.
 	 *
@@ -134,5 +181,18 @@ public interface UsesBlockProjectile {
 	default boolean isValidAmmo(Item item) {
 		TagKey<Item> allowedItems = this.getAllowedItems();
 		return allowedItems != null && RegistryHelper.isOf(item, allowedItems);
+	}
+
+	/**
+	 * Checks if the given item is a blacklisted ammo item for this turret entity. This method
+	 * uses the {@link #getBlacklistedItems()} method to determine if the item is blacklisted as ammo.
+	 *
+	 * @param item The item to check if it is a blacklisted ammo item for this turret entity.
+	 *
+	 * @return True if the item is a blacklisted ammo item for this turret entity, false otherwise.
+	 */
+	default boolean isBlacklistedAmmo(Item item) {
+		TagKey<Item> blacklistedItems = this.getBlacklistedItems();
+		return blacklistedItems != null && RegistryHelper.isOf(item, blacklistedItems);
 	}
 }

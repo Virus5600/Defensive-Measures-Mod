@@ -304,7 +304,7 @@ public class DirtTurretEntity extends TurretEntity implements UsesBlockProjectil
 		}
 
 		EntityBlockAttributeIndex attrIndex = BlockProjectileConfigManager.getConfigForEntity(this.getType());
-		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(this.currentAmmo).toString());
+		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(item).toString());
 
 		if (this.currentAmmoAttr.equals(ammoAttr)) {
 			return false;

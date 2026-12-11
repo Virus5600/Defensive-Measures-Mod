@@ -7,6 +7,8 @@ import com.virus5600.defensive_measures.model.ModEntityModels;
 import com.virus5600.defensive_measures.model.entity.tier3.TrebuchetPlatformModel;
 import com.virus5600.defensive_measures.renderer.entity.BaseTurretRenderer;
 import com.virus5600.defensive_measures.renderer.entity.state.BaseTurretRenderState;
+import net.minecraft.world.entity.AnimationState;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @since 1.2.0-beta
@@ -26,5 +28,32 @@ public class TrebuchetPlatformRenderer extends BaseTurretRenderer<
 		);
 
 		this.disableLookControlOnDeath();
+	}
+
+	@Override
+	public void extractRenderState(@NonNull TrebuchetPlatformEntity turretEntity, @NonNull BaseTurretRenderState turretRenderState, float tickProgress) {
+
+
+		super.extractRenderState(turretEntity, turretRenderState, tickProgress);
+
+		// Check if other animations are running, and if so, stop the idle animation.
+		if (
+			turretRenderState.setupAnimationState.isStarted()
+			|| turretRenderState.teardownAnimationState.isStarted()
+			|| turretRenderState.shootAnimationState.isStarted()
+			|| turretRenderState.deathAnimationState.isStarted()
+		) {
+			turretRenderState.idleAnimationState.stop();
+		}
+		else {
+			// Keep the idle animation indefinitely to retain its shape.
+			turretRenderState.idleAnimationState.ifStarted(
+				state -> this.ifIdleStarted(state, turretEntity.tickCount)
+			);
+		}
+	}
+
+	private void ifIdleStarted(AnimationState state, int tickCount) {
+		state.startIfStopped(tickCount);
 	}
 }

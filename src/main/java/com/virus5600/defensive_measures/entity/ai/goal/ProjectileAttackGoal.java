@@ -60,14 +60,16 @@ import java.util.EnumSet;
  * @author <a href="https://github.com/Virus5600">Virus5600</a>
  */
 public class ProjectileAttackGoal extends RangedAttackGoal {
-	private final TurretEntity mob;
-	private final RangedAttackMob owner;
 	@Nullable private LivingEntity target;
 	private int updateCountdownTicks = -1;
-	private final double mobSpeed;
 	private int seenTargetTicks;
 	private int minIntervalTicks;
 	private int maxIntervalTicks;
+	public boolean checkRotationLimit = true;
+
+	private final TurretEntity mob;
+	private final RangedAttackMob owner;
+	private final double mobSpeed;
 	private final float maxShootRange;
 	private final float minShootRange;
 	private final float squaredMaxShootRange;
@@ -109,7 +111,8 @@ public class ProjectileAttackGoal extends RangedAttackGoal {
 		LivingEntity livingEntity = this.mob.getTarget();
 		if (livingEntity != null &&
 			livingEntity.isAlive() &&
-			this.isWithinRotationLimit(livingEntity)
+			(this.isWithinRotationLimit(livingEntity) ||
+				!this.checkRotationLimit)
 		) {
 			this.target = livingEntity;
 			return true;
@@ -138,7 +141,7 @@ public class ProjectileAttackGoal extends RangedAttackGoal {
 	public void tick() {
 		if (this.target != null) {
 			double squaredDistance = this.mob.distanceToSqr(this.target.getX(), this.target.getY(), this.target.getZ());
-			boolean canBeSeen = this.mob.getSensing().hasLineOfSight(this.target) && this.isWithinRotationLimit(this.target);
+			boolean canBeSeen = (this.mob.getSensing().hasLineOfSight(this.target) && this.isWithinRotationLimit(this.target)) || !this.checkRotationLimit;
 			boolean isPastMaxRange = squaredDistance > (double) this.squaredMaxShootRange,
 				isPastMinRange = squaredDistance < (double) this.squaredMinShootRange,
 				isInRange = !isPastMaxRange && !isPastMinRange,

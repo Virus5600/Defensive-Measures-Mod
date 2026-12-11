@@ -437,13 +437,25 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 	}
 
 	/**
-	 * A method that returns the {@link NearestAttackableTargetGoal} of this turret. By default, this method returns an
-	 * instance of {@link NearestAttackableTargetGoal} that targets {@link Mob} with a target chance of 10
-	 * and uses the {@link #targetPredicate(LivingEntity, ServerLevel) targetPredicate} method to
-	 * identify valid targets. This method can be overridden to change the target type, target chance,
-	 * and whether to check visibility and reachability of the target.
+	 * A method that returns the {@link NearestAttackableTargetGoal} of this turret. By default,
+	 * this method returns an instance of {@link NearestAttackableTargetGoal} that targets {@link Mob}
+	 * with a target chance of 10 and uses the {@link #targetPredicate(LivingEntity, ServerLevel) targetPredicate}
+	 * method to identify valid targets. This method can be overridden to change the target type,
+	 * target chance, and whether to check visibility and reachability of the target.
+	 *
+	 * @implNote {@code targetChance} parameter is a percentage chance of
+	 * this turret to target an entity. To be precise, a value of {@code 10} means a 20% chance of
+	 * this turret to target an entity and here's how it works:
+	 * <pre><code>
+	 * targetChance = 10
+	 * chance = targetChance / 2 // 10 / 2 = 5
+	 * random = random.nextInt(5) // random number between 0 and 4
+	 * random == 0 // 1 in 5 chance of being true, which is 20%
+	 * </code></pre>
 	 *
 	 * @return {@link NearestAttackableTargetGoal}
+	 *
+	 * @see <a href="https://www.desmos.com/calculator/1uap9too3y">Desmos Graph - Target Chance Calculator</a>
 	 */
 	protected NearestAttackableTargetGoal<?> getActiveTargetGoal() {
 		return new NearestAttackableTargetGoal<>(
@@ -2297,7 +2309,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 
 	protected void shoot(TurretProjectileVelocity velocityData) {
 		try {
-			this.shootAnimationState.startIfStopped(this.tickCount);
+			this.shootAnimationState.start(this.tickCount);
 
 			Projectile projectile = (Projectile) this.projectile.create(
 				this.level(),
@@ -2525,6 +2537,13 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 		private Vec3 velocity;
 		/** A flag that determines whether the projectile's trajectory is parabolic */
 		private boolean isParabolic;
+		/**
+		 * A flag that determines whether the projectile has a custom launch angle provided via
+		 * the {@link #setLaunchAngle(float)} method. This could be reset to {@code false} if the
+		 * {@link #resetLaunchAngle()} method is called, which will reset the launch angle to the
+		 * default value of {@code 7.5f}.
+		 */
+		private boolean hasCustomAngle;
 		/** Determines after calculation whether the projectile has gravity or not. */
 		private boolean hasNoGravity;
 		/**
@@ -2545,6 +2564,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 			this.speed = 1f;
 			this.velocity = Vec3.ZERO;
 			this.hasNoGravity = false;
+			this.hasCustomAngle = false;
 			this.gravityOverriden = false;
 		}
 
@@ -2656,6 +2676,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 		 */
 		public TurretProjectileVelocity setLaunchAngle(float launchAngle) {
 			this.launchAngle = launchAngle;
+			this.hasCustomAngle = true;
 			this.recalculateVelocity();
 			return this;
 		}
@@ -2672,6 +2693,17 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 		 */
 		public float getLaunchAngle() {
 			return this.launchAngle;
+		}
+
+		/**
+		 * Resets the launching angle of the projectile to its default value of 7.5° and sets the
+		 * {@link #hasCustomAngle} flag to {@code false}. This is useful for resetting the
+		 * projectile's trajectory to its default behavior after a custom launch angle has been set.
+		 */
+		public void resetLaunchAngle() {
+			this.launchAngle = 7.5f;
+			this.hasCustomAngle = false;
+			this.recalculateVelocity();
 		}
 
 		/**
@@ -2877,9 +2909,15 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 
 			this.lastTargetPos = v3d;
 
+			double launchAngle = this.getLaunchAngle();
+
+			if (!this.hasCustomAngle) {
+				launchAngle = this.isParabolic ? 45 : this.getLaunchAngle();
+			}
+
 			this.calculateVelocity(
 				v3d, barrel,
-				this.isParabolic ? 45 : this.getLaunchAngle()
+				launchAngle
 			);
 		}
 
@@ -2899,6 +2937,10 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 				.create(this.turret.level(), EntitySpawnReason.TRIGGERED);
 			double grav = 0;
 			double drag = 0.95;
+
+			if (projectile instanceof Projectile proj) {
+				turret.onProjectileCreateCallback(proj, false);
+			}
 
 			if (projectile != null) {
 				if (!this.gravityOverriden) {
@@ -2927,7 +2969,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 				// is applied, it will still be around its target's position.
 				Vec3 rawV = new Vec3(vx, vy, vz);
 				double magnitude = rawV.length();
-				double power = this.speed * 1.5f;
+				double power = this.getPower();
 				double scaleFactor = magnitude / power;
 				this.velocity = rawV.scale(scaleFactor);
 
@@ -2939,8 +2981,8 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 			double dy = v3d.y() - barrel.y();
 
 			double horizontalDist = Math.sqrt(rawVx * rawVx + rawVz * rawVz);
-			double dirX = rawVx / horizontalDist;
-			double dirZ = rawVz / horizontalDist;
+			double dirX = horizontalDist == 0 ? 0 : rawVx / horizontalDist;
+			double dirZ = horizontalDist == 0 ? 0 : rawVz / horizontalDist;
 
 			double theta = MathUtil.degToRad(angle);
 			double tanTheta = Math.tan(theta);

@@ -106,6 +106,10 @@
 	"itemTooltip.dm.dirt_turret.line2" : "Firing Arc: X: ±360° | Y: -7° to +7°",
 	"itemTooltip.dm.dirt_turret.line3" : "Reload Time: 2.5 seconds",
 
+	"itemTooltip.dm.trebuchet_platform.line1" : "Range: 16-128 blocks",
+	"itemTooltip.dm.trebuchet_platform.line2" : "Firing Arc: X: ±360° | Y: -90° to +90°",
+	"itemTooltip.dm.trebuchet_platform.line3" : "Reload Time: 15 second",
+
 	"entity.dm.anti_tank_hawkins" : "(Thrown) Hawkins Anti-Tank",
 
 	"entity.dm.cannon_turret" : "炮塔",
@@ -130,6 +134,9 @@
 	"entity.dm.flint_pellet": "Flint Pellet",
 
 	"entity.dm.dirt_turret": "Dirt Turret",
+	"entity.dm.block_projectile": "Block Projectile",
+
+	"entity.dm.trebuchet_platform": "Trebuchet Platform",
 
 	"death.attack.bolt_head" : "%1$s踩到了箭头陷阱",
 	"death.attack.bolt_head.player" : "%1$s在和与%2$s战斗时踩到了箭头陷阱",
@@ -215,6 +222,7 @@
 	"tag.item.dm.tier_0_turrets" : "Tier 0 Turrets",
 	"tag.item.dm.tier_1_turrets" : "Tier 1 Turrets",
 	"tag.item.dm.tier_2_turrets" : "Tier 2 Turrets",
+	"tag.item.dm.tier_3_turrets" : "Tier 3 Turrets",
 	"tag.item.dm.turrets" : "Turrets",
 	"tag.item.dm.turret_removers" : "Turret Removers",
 	"tag.item.dm.turret_remover_repairable" : "Turret Remover Repairable",
@@ -224,12 +232,14 @@
 	"tag.item.dm.dirt" : "Dirt Items",
 
 	"tag.item.dm.turret_item_ammo.dirt_turret_ammo": "Dirt Turret Ammo",
+	"tag.item.dm.turret_item_ammo.trebuchet_platform_blacklisted_ammo": "Disallowed Trebuchet Platform Turret Ammo",
 
 	"tag.entity.dm.flying_hostiles" : "Flying Hostiles",
 	"tag.entity.dm.projectiles" : "Defensive Measures Projectiles",
 	"tag.entity.dm.tier_0_turrets" : "Tier 0 Turrets",
 	"tag.entity.dm.tier_1_turrets" : "Tier 1 Turrets",
 	"tag.entity.dm.tier_2_turrets" : "Tier 2 Turrets",
+	"tag.entity.dm.tier_3_turrets" : "Tier 3 Turrets",
 	"tag.entity.dm.turrets" : "Turrets",
 
 	"tag.block.dm.dirt" : "Soil/Earth Blocks",

@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"default": "model:0"
+	},
+	"modelConfigs": [
+		{
+			"baseScale": 0.2,
+			"rotationY" : 45,
+			"offsetY": 5,
+			"modelMainPartFieldAliases": [
+				"com.virus5600.defensive_measures.model.entity.tier3.TrebuchetPlatformModel;MINIMAP_ICON"
+			],
+			"renderingFullModel": false
+		}
+	]
+}

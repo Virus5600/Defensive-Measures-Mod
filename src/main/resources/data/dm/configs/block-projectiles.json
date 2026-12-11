@@ -16,6 +16,30 @@
 					"block": [ "minecraft:gravel" ]
 				}
 			]
+		},
+		"dm:trebuchet_platform": {
+			"default": {
+				"drag": 0.99,
+				"gravity": 0.1,
+				"damage": 5.0,
+				"explosive": false
+			},
+			"blocks": [
+				{
+					"block": [ "*" ]
+				},
+				{
+					"block": [ "minecraft:tnt" ],
+					"gravity": 0.075,
+					"damage": 3.75,
+					"explosive": {
+						"enabled": true,
+						"damage": 10.0,
+						"effectiveRadius": 5.0,
+						"maxRadius": 10.0
+					}
+				}
+			]
 		}
 	}
 }

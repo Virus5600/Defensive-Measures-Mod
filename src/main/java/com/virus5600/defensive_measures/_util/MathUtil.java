@@ -205,6 +205,33 @@ public class MathUtil {
 		return deg * (Math.PI / 180.0);
 	}
 
+	/**
+	 * Calculates the angle of elevation required to hit a target at a certain distance, given the
+	 * minimum and maximum angles and ranges.
+	 *
+	 * @param minAngle The minimum angle of elevation in degrees.
+	 * @param maxAngle The maximum angle of elevation in degrees.
+	 * @param minRange The minimum range at which the projectile can hit the target.
+	 * @param maxRange The maximum range at which the projectile can hit the target.
+	 * @param distance The distance to the target.
+	 *
+	 * @return {@code double} the angle of elevation in degrees required to hit the target at the given distance.
+	 *
+	 * @throws IllegalArgumentException if the distance is less than the minimum range or greater than the maximum range.
+	 */
+	public static double getArtilleryAngle(double minAngle, double maxAngle, double minRange, double maxRange, double distance) {
+		if (distance < minRange || distance > maxRange) {
+			throw new IllegalArgumentException("Distance must be between minRange and maxRange.");
+		}
+
+		double invDist = 1.0 / distance;
+		double invMinRange = 1.0 / minRange;
+		double invMaxRange = 1.0 / maxRange;
+		double modifier = (invDist - invMaxRange) / (invMinRange - invMaxRange);
+
+		return minAngle + ((maxAngle - minAngle) * modifier);
+	}
+
 	// ////////////// //
 	// RANDOM BOOLEAN //
 	// ////////////// //

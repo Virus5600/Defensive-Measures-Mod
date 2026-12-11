@@ -5,11 +5,6 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 
-/**
- * Made with Blockbench 5.2.4
- * Exported for Minecraft version 1.19 or later with Mojang mappings
- * @author Virus5600
- */
 public class TrebuchetPlatformAnimation {
 	public static final AnimationDefinition ANIM_TREBUCHET_PLATFORM_IDLE = createIdleAnim();
 	public static final AnimationDefinition ANIM_TREBUCHET_PLATFORM_DEATH = createDeathAnim();

@@ -120,7 +120,7 @@ public class AATurretEntity extends TurretEntity {
 	@Override
 	protected NearestAttackableTargetGoal<?> getActiveTargetGoal() {
 		return new NearestAttackableTargetGoal<>(
-			this, Mob.class, 80,
+			this, Mob.class, 4,
 			true, false,
 			this::targetPredicate
 		);
@@ -197,6 +197,7 @@ public class AATurretEntity extends TurretEntity {
 	 *
 	 * @return The minimum attack range of the AA Turret, which is 8 blocks.
 	 */
+	@Override
 	public float getMinAttackRange() {
 		return 8f;
 	}

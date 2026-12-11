@@ -8,6 +8,7 @@ import net.minecraft.client.model.geom.builders.*;
 import com.virus5600.defensive_measures.animations.entity.tier3.TrebuchetPlatformAnimation;
 import com.virus5600.defensive_measures.model.entity.BaseTurretModel;
 import com.virus5600.defensive_measures.renderer.entity.state.BaseTurretRenderState;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @since 1.2.0-beta
@@ -29,8 +30,7 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BaseTurretRenderStat
 			root.getChild("base").getChild("platform")
 				.getChild("rotating_platform"),
 			root.getChild("base").getChild("platform")
-				.getChild("rotating_platform").getChild("vertical_frame_support")
-				.getChild("axel_base").getChild("axel").getChild("arm"),
+				.getChild("rotating_platform"),
 
 			TrebuchetPlatformAnimation.ANIM_TREBUCHET_PLATFORM_SHOOT,
 			TrebuchetPlatformAnimation.ANIM_TREBUCHET_PLATFORM_DEATH,
@@ -231,6 +231,34 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BaseTurretRenderStat
 
 		return LayerDefinition.create(meshdefinition, 256, 256);
 	}
+
+	// /////// //
+	// METHODS //
+	// /////// //
+
+	@Override
+	public void setupAnim(@NonNull BaseTurretRenderState state) {
+		super.setupAnim(state);
+
+		if (state.isSettingUp || state.isTearingDown) {
+			return;
+		}
+
+		// Run the idle animation indefinitely...
+		if (
+			state.setupAnimationState.isStarted()
+				|| state.teardownAnimationState.isStarted()
+				|| state.shootAnimationState.isStarted()
+				|| state.deathAnimationState.isStarted()
+		) {
+			state.idleAnimationState.stop();
+		}
+		else {
+			// Keep the idle animation indefinitely to retain its shape.
+			this.idleAnim.apply(1, 1F);
+		}
+	}
+
 
 	// //////////////// //
 	// ABSTRACT METHODS //

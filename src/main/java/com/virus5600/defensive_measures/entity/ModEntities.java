@@ -103,7 +103,7 @@ public class ModEntities extends EntityTypes {
 			of(TrebuchetPlatformEntity::new, MobCategory.MISC)
 			.sized(3F, 5F)
 			.clientTrackingRange(16)
-			.eyeHeight(3.625F)
+			.eyeHeight(0.15625F)
 	);
 
 	// PROJECTILES //
