@@ -22,6 +22,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.virus5600.defensive_measures._helper.RegistryHelper;
@@ -93,12 +94,18 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	private static final EntityDimensions RAISED_DIMENSIONS = EntityDimensions.scalable(3.0F, 8.0F)
 		.withEyeHeight(ModEntities.TREBUCHET_PLATFORM.getDimensions().eyeHeight());
 	private static final EntityDataAccessor<ItemStack> CURRENT_AMMO;
+	private static final EntityDataAccessor<Boolean> ARM_RAISED;
 	/**
 	 * Defines how many ticks the delay is before the swing could release its projectile. The
 	 * delay is calculated as 8 ticks (0.4 seconds) based on the {@code TrebuchetPlatformAnimation#ANIM_TREBUCHET_PLATFORM_SHOOT}
 	 * animation.
 	 */
 	private static final int SWING_RELEASE_DELAY = 8;
+	/**
+	 * Defines how many ticks the arm stays raised above the base 5-block height during the shoot
+	 * animation (6.0 seconds = 120 ticks).
+	 */
+	private static final int ARM_RAISED_DURATION = 120;
 
 	/**
 	 * Defines how many seconds the dirt turret should wait before shooting again.
@@ -120,6 +127,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 	private Item currentAmmo = Items.STONE;
 	private AttributeValues currentAmmoAttr = AttributeValues.DEFAULT;
+	private int armRaisedTicks = 0;
 
 	// //////////// //
 	// CONSTRUCTORS //
@@ -150,6 +158,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		}
 
 		builder.define(CURRENT_AMMO, this.currentAmmo.getDefaultInstance());
+		builder.define(ARM_RAISED, false);
 	}
 
 	@Override
@@ -162,6 +171,8 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 		// Disables the rotation limit check for the attack goal, allowing the turret to target entities outside of its rotation limits.
 		this.attackGoal.checkRotationLimit = false;
+		// Requires 3 blocks of headroom above the 5-block base height before the arm can swing upright.
+		this.attackGoal.setAdditionalCondition((_, _) -> this.hasHeadroom());
 	}
 
 	@Override
@@ -236,8 +247,20 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 			boolean shouldSwing = hasAttGoal && this.attackGoal.getUpdateCountdownTicks() == SWING_RELEASE_DELAY;
 			boolean hasTarget = this.getTarget() != null;
 
-			if (isAlive && !isSettingUp && !isTearingDown && hasTarget && shouldSwing) {
-				this.level().broadcastEntityEvent(this, EntityEvent.START_ATTACKING);
+			if (!isAlive || isSettingUp || isTearingDown) {
+				this.armRaisedTicks = 0;
+				this.setArmRaised(false);
+			}
+			else {
+				if (this.armRaisedTicks > 0 && --this.armRaisedTicks == 0) {
+					this.setArmRaised(false);
+				}
+
+				if (hasTarget && shouldSwing && this.attackGoal.passesAdditionalCondition(this.getTarget())) {
+					this.armRaisedTicks = ARM_RAISED_DURATION;
+					this.setArmRaised(true);
+					this.level().broadcastEntityEvent(this, EntityEvent.START_ATTACKING);
+				}
 			}
 		}
 	}
@@ -259,6 +282,15 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	protected void updateShootAnimationState() {
 		// None since the shooting animation is triggered by the server through an entity event,
 		// and not by the client.
+	}
+
+	@Override
+	public void onSyncedDataUpdated(@NonNull EntityDataAccessor<?> data) {
+		super.onSyncedDataUpdated(data);
+
+		if (ARM_RAISED.equals(data)) {
+			this.refreshDimensions();
+		}
 	}
 
 	// /////////////////// //
@@ -300,6 +332,37 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	@Override
 	public float getMinAttackRange() {
 		return 16;
+	}
+
+	@Override
+	public @NonNull EntityDimensions getDefaultDimensions(@NonNull Pose pose) {
+		return this.isArmRaised() ? RAISED_DIMENSIONS : super.getDefaultDimensions(pose);
+	}
+
+	public boolean isArmRaised() {
+		return this.entityData.get(ARM_RAISED);
+	}
+
+	protected void setArmRaised(boolean raised) {
+		if (this.isArmRaised() != raised) {
+			this.entityData.set(ARM_RAISED, raised);
+			this.refreshDimensions();
+		}
+	}
+
+	public boolean hasHeadroom() {
+		float baseHeight = this.getType().getDimensions().height();
+		AABB raisedBox = RAISED_DIMENSIONS.makeBoundingBox(this.position());
+		AABB headroomBox = new AABB(
+			raisedBox.minX,
+			this.getY() + baseHeight,
+			raisedBox.minZ,
+			raisedBox.maxX,
+			raisedBox.maxY,
+			raisedBox.maxZ
+		).deflate(1.0E-5);
+
+		return this.level().noBlockCollision(this, headroomBox);
 	}
 
 	// //////////////////////// //
@@ -452,6 +515,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 	static {
 		CURRENT_AMMO = SynchedEntityData.defineId(TrebuchetPlatformEntity.class, EntityDataSerializers.ITEM_STACK);
+		ARM_RAISED = SynchedEntityData.defineId(TrebuchetPlatformEntity.class, EntityDataSerializers.BOOLEAN);
 
 		DAMAGE = new double[] {
 			10,

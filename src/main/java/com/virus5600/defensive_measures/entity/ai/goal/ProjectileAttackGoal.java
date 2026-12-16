@@ -12,6 +12,8 @@ import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 
 /**
  * Literally a copy of {@link net.minecraft.world.entity.ai.goal.RangedAttackGoal ProjectileAttackGoal}
@@ -65,6 +67,8 @@ public class ProjectileAttackGoal extends RangedAttackGoal {
 	private int seenTargetTicks;
 	private int minIntervalTicks;
 	private int maxIntervalTicks;
+	protected BiFunction<TurretEntity, LivingEntity, Boolean> additionalCondition = (_, _) -> true;
+	protected BiConsumer<TurretEntity, LivingEntity> onFailedCondition = (_, _) -> {};
 	public boolean checkRotationLimit = true;
 
 	private final TurretEntity mob;
@@ -111,8 +115,7 @@ public class ProjectileAttackGoal extends RangedAttackGoal {
 		LivingEntity livingEntity = this.mob.getTarget();
 		if (livingEntity != null &&
 			livingEntity.isAlive() &&
-			(this.isWithinRotationLimit(livingEntity) ||
-				!this.checkRotationLimit)
+			(this.isWithinRotationLimit(livingEntity) || !this.checkRotationLimit)
 		) {
 			this.target = livingEntity;
 			return true;
@@ -178,6 +181,12 @@ public class ProjectileAttackGoal extends RangedAttackGoal {
 
 				float nextShotScaler = (float) Math.sqrt(squaredDistance) / this.maxShootRange;
 				float pullProgress = Mth.clamp(nextShotScaler, 0.1F, 1.0F);
+
+				if (!this.passesAdditionalCondition(this.target)) {
+					this.onFailedCondition.accept(this.mob, this.target);
+					this.updateCountdownTicks = Mth.floor(nextShotScaler * (float) (this.maxIntervalTicks - this.minIntervalTicks) + (float) this.minIntervalTicks);
+					return;
+				}
 
 				this.mob.setTrackedShooting(true);
 				this.owner.performRangedAttack(this.target, pullProgress);
@@ -337,5 +346,42 @@ public class ProjectileAttackGoal extends RangedAttackGoal {
 
 	public int getMinIntervalTicks() {
 		return this.minIntervalTicks;
+	}
+
+	/**
+	 * Evaluates the custom {@link #additionalCondition} for the given target.
+	 *
+	 * @param target The target entity being evaluated.
+	 *
+	 * @return {@code true} if the additional condition passes (or none is set), {@code false} otherwise.
+	 */
+	public boolean passesAdditionalCondition(LivingEntity target) {
+		return Boolean.TRUE.equals(this.additionalCondition.apply(this.mob, target));
+	}
+
+	/**
+	 * Sets an additional condition that must pass right before the turret performs a ranged attack.
+	 * Passing {@code null} resets the condition to always allow attacks.
+	 *
+	 * @param condition A {@link BiFunction} receiving the turret and target, returning {@code true} if the attack can proceed.
+	 *
+	 * @return This {@link ProjectileAttackGoal} instance for method chaining.
+	 */
+	public ProjectileAttackGoal setAdditionalCondition(@Nullable BiFunction<TurretEntity, LivingEntity, Boolean> condition) {
+		this.additionalCondition = condition != null ? condition : (_, _) -> true;
+		return this;
+	}
+
+	/**
+	 * Sets a callback invoked when {@link #additionalCondition} fails at the moment the turret attempts to attack.
+	 * Passing {@code null} resets the callback to a no-op.
+	 *
+	 * @param callback A {@link BiConsumer} receiving the turret and target.
+	 *
+	 * @return This {@link ProjectileAttackGoal} instance for method chaining.
+	 */
+	public ProjectileAttackGoal setOnFailedCondition(@Nullable BiConsumer<TurretEntity, LivingEntity> callback) {
+		this.onFailedCondition = callback != null ? callback : (_, _) -> {};
+		return this;
 	}
 }
