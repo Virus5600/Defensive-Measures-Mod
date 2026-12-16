@@ -9,9 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
@@ -92,7 +90,15 @@ import java.util.Map;
  * @author <a href="https://github.com/Virus5600">Virus5600</a>
  */
 public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockProjectile {
+	private static final EntityDimensions RAISED_DIMENSIONS = EntityDimensions.scalable(3.0F, 8.0F)
+		.withEyeHeight(ModEntities.TREBUCHET_PLATFORM.getDimensions().eyeHeight());
 	private static final EntityDataAccessor<ItemStack> CURRENT_AMMO;
+	/**
+	 * Defines how many ticks the delay is before the swing could release its projectile. The
+	 * delay is calculated as 8 ticks (0.4 seconds) based on the {@code TrebuchetPlatformAnimation#ANIM_TREBUCHET_PLATFORM_SHOOT}
+	 * animation.
+	 */
+	private static final int SWING_RELEASE_DELAY = 8;
 
 	/**
 	 * Defines how many seconds the dirt turret should wait before shooting again.
@@ -222,6 +228,37 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		if (this.level().isClientSide()) {
 			this.updateAnimations();
 		}
+		else {
+			boolean isAlive = this.isAlive();
+			boolean isSettingUp = this.isSettingUp();
+			boolean isTearingDown = this.isTearingDown();
+			boolean hasAttGoal = this.attackGoal != null;
+			boolean shouldSwing = hasAttGoal && this.attackGoal.getUpdateCountdownTicks() == SWING_RELEASE_DELAY;
+			boolean hasTarget = this.getTarget() != null;
+
+			if (isAlive && !isSettingUp && !isTearingDown && hasTarget && shouldSwing) {
+				this.level().broadcastEntityEvent(this, EntityEvent.START_ATTACKING);
+			}
+		}
+	}
+
+	@Override
+	public void handleEntityEvent(@EntityEvent.Value byte id) {
+		if (id == EntityEvent.START_ATTACKING) {
+			if (!this.isSettingUp() && !this.isTearingDown()) {
+				this.shootAnimationState.start(this.tickCount);
+			}
+
+			return;
+		}
+
+		super.handleEntityEvent(id);
+	}
+
+	@Override
+	protected void updateShootAnimationState() {
+		// None since the shooting animation is triggered by the server through an entity event,
+		// and not by the client.
 	}
 
 	// /////////////////// //
@@ -349,19 +386,21 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 	@Override
 	public Item getCurrentAmmo() {
-		return this.currentAmmo;
+		return this.entityData
+			.get(CURRENT_AMMO)
+			.getItem();
 	}
 
 	@Override
 	public boolean updateCurrentAmmo(Item item) {
-		if (this.level().isClientSide() && !this.isValidAmmo(item)) {
+		if (this.level().isClientSide() || this.isBlacklistedAmmo(item)) {
 			return false;
 		}
 
 		EntityBlockAttributeIndex attrIndex = BlockProjectileConfigManager.getConfigForEntity(this.getType());
 		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(item).toString());
 
-		if (this.currentAmmoAttr.equals(ammoAttr)) {
+		if (this.currentAmmoAttr.equals(ammoAttr) && this.currentAmmo == item) {
 			return false;
 		}
 

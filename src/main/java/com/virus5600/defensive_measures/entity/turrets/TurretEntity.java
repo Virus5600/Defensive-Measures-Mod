@@ -2222,10 +2222,15 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 				this.deathAnimationState.startIfStopped(this.tickCount);
 			}
 
-			boolean isShooting = this.getTrackedShooting();
-			if (isShooting) {
-				this.shootAnimationState.start(this.tickCount);
-			}
+			this.updateShootAnimationState();
+		}
+	}
+
+	@Environment(EnvType.CLIENT)
+	protected void updateShootAnimationState() {
+		boolean isShooting = this.getTrackedShooting();
+		if (isShooting) {
+			this.shootAnimationState.start(this.tickCount);
 		}
 	}
 

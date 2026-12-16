@@ -29,6 +29,22 @@
 					"block": [ "*" ]
 				},
 				{
+					"block": [ "#minecraft:anvil" ],
+					"gravity": 0.10625,
+					"damage": 10
+				},
+				{
+					"block": [ "minecraft:cake" ],
+					"gravity": 0.0625,
+					"damage": 1.25,
+					"explosive": {
+						"enabled": true,
+						"damage": 0.0,
+						"effectiveRadius": 8,
+						"maxRadius": 16
+					}
+				},
+				{
 					"block": [ "minecraft:tnt" ],
 					"gravity": 0.075,
 					"damage": 3.75,

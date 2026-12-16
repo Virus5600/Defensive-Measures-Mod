@@ -1,5 +1,6 @@
 package com.virus5600.defensive_measures.model.entity.tier3;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -7,8 +8,12 @@ import net.minecraft.client.model.geom.builders.*;
 
 import com.virus5600.defensive_measures.animations.entity.tier3.TrebuchetPlatformAnimation;
 import com.virus5600.defensive_measures.model.entity.BaseTurretModel;
-import com.virus5600.defensive_measures.renderer.entity.state.BaseTurretRenderState;
+import com.virus5600.defensive_measures.renderer.entity.state.BlockTurretRenderState;
+
 import org.jspecify.annotations.NonNull;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @since 1.2.0-beta
@@ -16,7 +21,9 @@ import org.jspecify.annotations.NonNull;
  *
  * @version 1.0
  */
-public class TrebuchetPlatformModel extends BaseTurretModel<BaseTurretRenderState> {
+public class TrebuchetPlatformModel extends BaseTurretModel<BlockTurretRenderState> {
+	private final List<ModelPart> BLOCK_PROJECTILE_CHAIN;
+	private final ModelPart BLOCK_PROJECTILE_BONE;
 	public final ModelPart MINIMAP_ICON;
 
 	protected final static String[] TEXTURES = new String[]{
@@ -42,6 +49,37 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BaseTurretRenderStat
 
 		this.MINIMAP_ICON = root.getChild("base").getChild("platform")
 			.getChild("rotating_platform");
+
+		String[] boneChainNames = {
+			"base",
+			"platform",
+			"rotating_platform",
+			"vertical_frame_support",
+			"axel_base",
+			"axel",
+			"arm",
+			"inner_arm",
+			"outer_arm",
+			"sling",
+			"inner_sling_rope",
+			"inner_sling_rope2",
+			"inner_projectile_holder",
+			"middle_projectile_holder",
+			"block_projectile"
+		};
+
+		List<ModelPart> chain = new ArrayList<>(boneChainNames.length + 1);
+		ModelPart current = root;
+		chain.add(root);
+
+		for (String boneName : boneChainNames) {
+			current = current.getChild(boneName);
+			chain.add(current);
+		}
+
+		this.BLOCK_PROJECTILE_CHAIN = List.copyOf(chain);
+		this.BLOCK_PROJECTILE_BONE = current;
+		this.BLOCK_PROJECTILE_BONE.skipDraw = true;
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -237,7 +275,7 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BaseTurretRenderStat
 	// /////// //
 
 	@Override
-	public void setupAnim(@NonNull BaseTurretRenderState state) {
+	public void setupAnim(@NonNull BlockTurretRenderState state) {
 		super.setupAnim(state);
 
 		if (state.isSettingUp || state.isTearingDown) {
@@ -259,6 +297,19 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BaseTurretRenderStat
 		}
 	}
 
+	public boolean isBlockProjectileVisible() {
+		return this.BLOCK_PROJECTILE_BONE.visible
+			&& Math.abs(this.BLOCK_PROJECTILE_BONE.xScale) > 1e-4F
+			&& Math.abs(this.BLOCK_PROJECTILE_BONE.yScale) > 1e-4F
+			&& Math.abs(this.BLOCK_PROJECTILE_BONE.zScale) > 1e-4F
+			;
+	}
+
+	public void translateToBlockProjectile(PoseStack poseStack) {
+		for (ModelPart part : this.BLOCK_PROJECTILE_CHAIN) {
+			part.translateAndRotate(poseStack);
+		}
+	}
 
 	// //////////////// //
 	// ABSTRACT METHODS //

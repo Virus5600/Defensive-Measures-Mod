@@ -294,19 +294,21 @@ public class DirtTurretEntity extends TurretEntity implements UsesBlockProjectil
 
 	@Override
 	public Item getCurrentAmmo() {
-		return this.currentAmmo;
+		return this.entityData
+			.get(CURRENT_AMMO)
+			.getItem();
 	}
 
 	@Override
 	public boolean updateCurrentAmmo(Item item) {
-		if (this.level().isClientSide() && !this.isValidAmmo(item)) {
+		if (this.level().isClientSide() || !this.isValidAmmo(item)) {
 			return false;
 		}
 
 		EntityBlockAttributeIndex attrIndex = BlockProjectileConfigManager.getConfigForEntity(this.getType());
 		AttributeValues ammoAttr = attrIndex.getBlockAttributes(RegistryHelper.getIdentifier(item).toString());
 
-		if (this.currentAmmoAttr.equals(ammoAttr)) {
+		if (this.currentAmmoAttr.equals(ammoAttr) && this.currentAmmo == item) {
 			return false;
 		}
 
