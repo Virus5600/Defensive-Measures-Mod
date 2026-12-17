@@ -8,16 +8,16 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 import com.virus5600.defensive_measures.model.entity.tier3.TrebuchetPlatformModel;
-import com.virus5600.defensive_measures.renderer.entity.state.BlockTurretRenderState;
+import com.virus5600.defensive_measures.renderer.entity.state.TrebuchetPlatformRenderState;
 
 import org.jspecify.annotations.NonNull;
 
 public class TrebuchetAmmoLayer extends RenderLayer<
-	BlockTurretRenderState,
+	TrebuchetPlatformRenderState,
 	TrebuchetPlatformModel
 	> {
 
-	public TrebuchetAmmoLayer(RenderLayerParent<BlockTurretRenderState, TrebuchetPlatformModel> renderer) {
+	public TrebuchetAmmoLayer(RenderLayerParent<TrebuchetPlatformRenderState, TrebuchetPlatformModel> renderer) {
 		super(renderer);
 	}
 
@@ -26,7 +26,7 @@ public class TrebuchetAmmoLayer extends RenderLayer<
 	@Override
 	public void submit(
 		@NonNull PoseStack poseStack, @NonNull SubmitNodeCollector submitNodeCollector,
-		int lightCoords, BlockTurretRenderState state,
+		int lightCoords, TrebuchetPlatformRenderState state,
 		float yRot, float xRot
 	) {
 		if (state.blockAmmo.isEmpty() || !this.getParentModel().isBlockProjectileVisible()) {

@@ -275,6 +275,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 	protected final AnimationState idleAnimationState = new AnimationState();
 	protected final AnimationState shootAnimationState = new AnimationState();
 	protected final AnimationState deathAnimationState = new AnimationState();
+	protected final Map<String, AnimationState> miscAnimStates = new HashMap<>();
 
 	/**
 	 * List of plank items in the game. This allows easy insertion of all the items when needed by iterating through the List.
@@ -2022,6 +2023,10 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 
 	public AnimationState getDeathAnimationState() {
 		return this.deathAnimationState;
+	}
+
+	public Map<String, AnimationState> getMiscAnimStates() {
+		return Map.copyOf(this.miscAnimStates);
 	}
 
 	// ////////////////////////////// //

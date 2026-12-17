@@ -1,5 +1,6 @@
 package com.virus5600.defensive_measures.entity.turrets.tier3;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -137,7 +138,9 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 		this.addHealables(healables)
 			.addEffectSource(effectSource)
-			.setShootSound(ModSoundEvents.TURRET_PELLET_SHOOT);
+			.setShootSound(ModSoundEvents.TURRET_TREBUCHET_PLATFORM_SHOOT);
+
+		this.miscAnimStates.put("vibrate", new AnimationState());
 	}
 
 	// //////////// //
@@ -173,6 +176,7 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		this.attackGoal.checkRotationLimit = false;
 		// Requires 3 blocks of headroom above the 5-block base height before the arm can swing upright.
 		this.attackGoal.setAdditionalCondition((_, _) -> this.hasHeadroom());
+		this.attackGoal.setOnFailedCondition(this::onConditionFailed);
 	}
 
 	@Override
@@ -194,6 +198,18 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	// /////////////// //
 	// PROCESS METHODS //
 	// /////////////// //
+
+	private void onConditionFailed(TurretEntity turret, LivingEntity target) {
+		this.miscAnimStates.get("vibrate").start(turret.tickCount);
+		turret.level().broadcastEntityEvent(turret, EntityEvent.SHAKE);
+
+		if (turret.level() instanceof ServerLevel serverLvl) {
+			serverLvl.getServer().getPlayerList().broadcastSystemMessage(
+				Component.literal("Trebuchet Platform at " + turret.blockPosition() + " cannot fire at target " + target.getName().getString() + " due to insufficient headroom."),
+				false
+			);
+		}
+	}
 
 	@Override
 	protected <P extends Projectile> void onProjectileCreateCallback(P projectile, boolean postCreation) {
@@ -274,6 +290,11 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 			return;
 		}
+		else if (id == EntityEvent.SHAKE) {
+			this.miscAnimStates.get("vibrate").start(this.tickCount);
+			this.playSound(ModSoundEvents.TURRET_TREBUCHET_PLATFORM_FAIL);
+			return;
+		}
 
 		super.handleEntityEvent(id);
 	}
@@ -304,14 +325,12 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 	@Override @Nullable
 	protected SoundEvent getHurtSound(@NonNull DamageSource source) {
-		// TODO: Add a custom hurt sound for the trebuchet platform
-		return ModSoundEvents.TURRET_BALLISTA_HURT;
+		return ModSoundEvents.TURRET_TREBUCHET_PLATFORM_HURT;
 	}
 
 	@Override @Nullable
 	protected SoundEvent getDeathSound() {
-		// TODO: Add a custom death sound for the trebuchet platform
-		return ModSoundEvents.TURRET_BALLISTA_DESTROYED;
+		return ModSoundEvents.TURRET_TREBUCHET_PLATFORM_DESTROYED;
 	}
 
 	@Override

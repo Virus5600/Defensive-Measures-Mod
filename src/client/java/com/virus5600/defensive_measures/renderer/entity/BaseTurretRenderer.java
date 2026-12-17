@@ -87,6 +87,8 @@ public abstract class BaseTurretRenderer<
 	public void extractRenderState(@NonNull T turretEntity, @NonNull S turretRenderState, float tickProgress) {
 		super.extractRenderState(turretEntity, turretRenderState, tickProgress);
 
+		turretRenderState.tickCount = turretEntity.tickCount;
+
 		turretRenderState.isSettingUp = turretEntity.isSettingUp();
 		turretRenderState.isTearingDown = turretEntity.isTearingDown();
 
@@ -98,6 +100,17 @@ public abstract class BaseTurretRenderer<
 		turretRenderState.idleAnimationState.copyFrom(turretEntity.getIdleAnimationState());
 		turretRenderState.shootAnimationState.copyFrom(turretEntity.getShootAnimationState());
 		turretRenderState.deathAnimationState.copyFrom(turretEntity.getDeathAnimationState());
+
+		// Handles the misc animation states...
+		if (!turretRenderState.miscAnimStates.isEmpty()) {
+			turretEntity.getMiscAnimStates().forEach(
+				(name, animState) -> {
+					if (animState != null) {
+						turretRenderState.miscAnimStates.get(name).copyFrom(animState);
+					}
+				}
+			);
+		}
 
 		turretRenderState.eyePos = turretEntity.getEyePosition();
 		turretRenderState.currentBarrelPos = turretEntity.getCurrentBarrel(false);

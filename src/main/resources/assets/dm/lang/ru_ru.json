@@ -219,6 +219,11 @@
 
 	"subtitles.projectile.at_hawkins_throw": "Hawkins AT Mine thrown",
 
+	"subtitles.turret.trebuchet_platform.hurt": "Trebuchet Platform damaged",
+	"subtitles.turret.trebuchet_platform.destroyed": "Trebuchet Platform destroyed",
+	"subtitles.turret.trebuchet_platform.shoot": "Trebuchet Platform lobs",
+	"subtitles.turret.trebuchet_platform.fail": "Trebuchet Platform jammed",
+
 	"tag.item.dm.tier_0_turrets" : "Tier 0 Turrets",
 	"tag.item.dm.tier_1_turrets" : "Tier 1 Turrets",
 	"tag.item.dm.tier_2_turrets" : "Tier 2 Turrets",

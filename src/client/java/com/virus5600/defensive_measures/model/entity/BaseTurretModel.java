@@ -11,6 +11,7 @@ import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
 
 import com.virus5600.defensive_measures._util.MathUtil;
+import com.virus5600.defensive_measures.animations.Animation;
 import com.virus5600.defensive_measures.animations.Keyframe;
 import com.virus5600.defensive_measures.animations.entity.CommonTurretAnimation;
 import com.virus5600.defensive_measures.entity.CommonTurretAnimations;
@@ -112,6 +113,16 @@ public abstract class BaseTurretModel<S extends BaseTurretRenderState> extends B
 	 * {@link TurretRemoverItem Turret Remover}).
 	 */
 	protected final Map<KeyframeAnimation, Float> teardownAnims;
+	/**
+	 * The miscellaneous animations that this turret can play when needed. This is used to store
+	 * miscellaneous animations that are not part of the {@link #setupAnim setup animation}, {@link #teardownAnim teardown animation},
+	 * {@link #shootAnim shooting animation}, or {@link #deathAnim death animation}. Basically,
+	 * any additional animations that don't fit into the other categories and only adds flavor or
+	 * non-essential animations to the turret model.
+	 *
+	 * @implNote The key of the map is the animation name in lowercase. It could be {@code camelCase}, {@code snake_case}, or {@code kebab-case}. The value of the map is the baked animation definition ({@link KeyframeAnimation}).
+	 */
+	protected final Map<String, Animation> miscAnims = new HashMap<>();
 
 	public final float idleAnimLen;
 	public final float shootAnimLen;
@@ -409,6 +420,9 @@ public abstract class BaseTurretModel<S extends BaseTurretRenderState> extends B
 				}
 			}
 		}
+
+		// Handles the misc animations
+		this.playMiscAnimations(state);
 	}
 
 	/**
@@ -571,6 +585,26 @@ public abstract class BaseTurretModel<S extends BaseTurretRenderState> extends B
 				animation.name()
 			)
 		);
+	}
+
+	/**
+	 * Plays the miscellaneous animations for the given state.
+	 *
+	 * @param state The current state of the turret.
+	 */
+	protected void playMiscAnimations(@NonNull S state) {
+		if (this.miscAnims != null && !this.miscAnims.isEmpty()) {
+			this.miscAnims.forEach((name, anim) -> {
+				AnimationState animState = state.miscAnimStates.get(name);
+
+				if (animState != null) {
+					if (animState.isStarted()) {
+						anim.anim().apply(animState, state.ageInTicks);
+						anim.stopIfFinished(animState, state.tickCount);
+					}
+				}
+			});
+		}
 	}
 
 	// ///////////////// //

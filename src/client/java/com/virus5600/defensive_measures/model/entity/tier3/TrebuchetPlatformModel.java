@@ -5,10 +5,13 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.world.entity.AnimationState;
 
+import com.virus5600.defensive_measures.animations.Animation;
+import com.virus5600.defensive_measures.animations.entity.CommonTurretAnimation;
 import com.virus5600.defensive_measures.animations.entity.tier3.TrebuchetPlatformAnimation;
 import com.virus5600.defensive_measures.model.entity.BaseTurretModel;
-import com.virus5600.defensive_measures.renderer.entity.state.BlockTurretRenderState;
+import com.virus5600.defensive_measures.renderer.entity.state.TrebuchetPlatformRenderState;
 
 import org.jspecify.annotations.NonNull;
 
@@ -21,7 +24,7 @@ import java.util.List;
  *
  * @version 1.0
  */
-public class TrebuchetPlatformModel extends BaseTurretModel<BlockTurretRenderState> {
+public class TrebuchetPlatformModel extends BaseTurretModel<TrebuchetPlatformRenderState> {
 	private final List<ModelPart> BLOCK_PROJECTILE_CHAIN;
 	private final ModelPart BLOCK_PROJECTILE_BONE;
 	public final ModelPart MINIMAP_ICON;
@@ -45,6 +48,18 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BlockTurretRenderSta
 			new AnimationDefinition[] {TrebuchetPlatformAnimation.ANIM_TREBUCHET_PLATFORM_TEARDOWN},
 			TrebuchetPlatformAnimation.ANIM_TREBUCHET_PLATFORM_IDLE,
 			4f
+		);
+
+		this.miscAnims.put(
+			"vibrate",
+			new Animation(
+				root,
+				CommonTurretAnimation
+					.createVibrateAnimation(
+						root.getChild("base"),
+						1.0F, 1.0F
+					)
+			)
 		);
 
 		this.MINIMAP_ICON = root.getChild("base").getChild("platform")
@@ -275,7 +290,7 @@ public class TrebuchetPlatformModel extends BaseTurretModel<BlockTurretRenderSta
 	// /////// //
 
 	@Override
-	public void setupAnim(@NonNull BlockTurretRenderState state) {
+	public void setupAnim(@NonNull TrebuchetPlatformRenderState state) {
 		super.setupAnim(state);
 
 		if (state.isSettingUp || state.isTearingDown) {

@@ -4,6 +4,8 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -19,12 +21,14 @@ public class BaseTurretRenderState extends LivingEntityRenderState {
 	public final AnimationState idleAnimationState = new AnimationState();
 	public final AnimationState shootAnimationState = new AnimationState();
 	public final AnimationState deathAnimationState = new AnimationState();
+	public final Map<String, AnimationState> miscAnimStates = new HashMap<>();
 
 	public UUID id;
 	public UUID vehicleId;
 	public Vec3 eyePos;
 	public Vec3 currentBarrelPos;
 	public int turretLvl;
+	public int tickCount;
 	public boolean hasTarget;
 	public boolean isLockedButNotAttacking;
 	public boolean shooting;

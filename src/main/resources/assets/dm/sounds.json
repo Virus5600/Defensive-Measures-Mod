@@ -490,5 +490,33 @@
 		],
 		"pitch": 0.75,
 		"subtitle": "subtitles.turret.dirt_turret.shoot"
+	},
+	"turret.trebuchet_platform.hurt": {
+		"sounds": [
+		],
+		"pitch": 0.5,
+		"subtitle": "turret.trebuchet_platform.hurt"
+	},
+	"turret.trebuchet_platform.destroyed": {
+		"sounds": [
+		],
+		"pitch": 0.5,
+		"subtitle": "turret.trebuchet_platform.destroyed"
+	},
+	"turret.trebuchet_platform.shoot": {
+		"sounds": [
+		],
+		"pitch": 0.5,
+		"subtitle": "turret.trebuchet_platform.shoot"
+	},
+	"turret.trebuchet_platform.fail": {
+		"sounds": [
+			"item/crossbow/loading_middle1",
+			"item/crossbow/loading_middle2",
+			"item/crossbow/loading_middle3",
+			"item/crossbow/loading_middle4"
+		],
+		"pitch": 0.5,
+		"subtitle": "turret.trebuchet_platform.fail"
 	}
 }

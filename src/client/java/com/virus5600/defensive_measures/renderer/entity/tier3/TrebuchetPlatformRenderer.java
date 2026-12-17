@@ -12,7 +12,7 @@ import com.virus5600.defensive_measures.model.ModEntityModels;
 import com.virus5600.defensive_measures.model.entity.tier3.TrebuchetPlatformModel;
 import com.virus5600.defensive_measures.renderer.entity.BaseTurretRenderer;
 import com.virus5600.defensive_measures.renderer.entity.layers.TrebuchetAmmoLayer;
-import com.virus5600.defensive_measures.renderer.entity.state.BlockTurretRenderState;
+import com.virus5600.defensive_measures.renderer.entity.state.TrebuchetPlatformRenderState;
 
 import org.jspecify.annotations.NonNull;
 
@@ -22,7 +22,7 @@ import org.jspecify.annotations.NonNull;
  */
 public class TrebuchetPlatformRenderer extends BaseTurretRenderer<
 	TrebuchetPlatformEntity,
-	BlockTurretRenderState,
+	TrebuchetPlatformRenderState,
 	TrebuchetPlatformModel
 	> {
 
@@ -34,7 +34,7 @@ public class TrebuchetPlatformRenderer extends BaseTurretRenderer<
 		super(
 			ctx,
 			new TrebuchetPlatformModel(ctx.bakeLayer(ModEntityModels.TREBUCHET_PLATFORM)),
-			BlockTurretRenderState::new
+			TrebuchetPlatformRenderState::new
 		);
 
 		this.disableLookControlOnDeath();
@@ -44,7 +44,7 @@ public class TrebuchetPlatformRenderer extends BaseTurretRenderer<
 	}
 
 	@Override
-	public void extractRenderState(@NonNull TrebuchetPlatformEntity turretEntity, @NonNull BlockTurretRenderState turretRenderState, float tickProgress) {
+	public void extractRenderState(@NonNull TrebuchetPlatformEntity turretEntity, @NonNull TrebuchetPlatformRenderState turretRenderState, float tickProgress) {
 		super.extractRenderState(turretEntity, turretRenderState, tickProgress);
 
 		Item ammo = turretEntity.getCurrentAmmo();

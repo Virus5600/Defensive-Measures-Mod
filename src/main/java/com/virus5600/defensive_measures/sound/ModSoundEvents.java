@@ -93,6 +93,12 @@ public class ModSoundEvents extends SoundEvents {
 	public static final SoundEvent TURRET_DIRT_DESTROYED = ModSoundEvents.registerSoundEvent("turret.dirt_turret.destroyed");
 	public static final SoundEvent TURRET_DIRT_SHOOT = ModSoundEvents.registerSoundEvent("turret.dirt_turret.shoot");
 
+	// TREBUCHET PLATFORM
+	public static final SoundEvent TURRET_TREBUCHET_PLATFORM_HURT = ModSoundEvents.registerSoundEvent("turret.trebuchet_platform.hurt");
+	public static final SoundEvent TURRET_TREBUCHET_PLATFORM_DESTROYED = ModSoundEvents.registerSoundEvent("turret.trebuchet_platform.destroyed");
+	public static final SoundEvent TURRET_TREBUCHET_PLATFORM_SHOOT = ModSoundEvents.registerSoundEvent("turret.trebuchet_platform.shoot");
+	public static final SoundEvent TURRET_TREBUCHET_PLATFORM_FAIL = ModSoundEvents.registerSoundEvent("turret.trebuchet_platform.fail");
+
 	// ETC
 	public static final SoundEvent BLOCK_LANDMINE_ARMED = ModSoundEvents.registerSoundEvent("block.landmine.armed");
 	public static final SoundEvent BLOCK_LANDMINE_DISARMED = ModSoundEvents.registerSoundEvent("block.landmine.disarmed");
