@@ -200,8 +200,10 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	// /////////////// //
 
 	private void onConditionFailed(TurretEntity turret, LivingEntity target) {
-		this.miscAnimStates.get("vibrate").start(turret.tickCount);
+		this.armRaisedTicks = 0;
+		this.setArmRaised(false);
 		turret.level().broadcastEntityEvent(turret, EntityEvent.SHAKE);
+		this.playSound(ModSoundEvents.TURRET_TREBUCHET_PLATFORM_FAIL);
 
 		if (turret.level() instanceof ServerLevel serverLvl) {
 			serverLvl.getServer().getPlayerList().broadcastSystemMessage(
@@ -291,8 +293,13 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 			return;
 		}
 		else if (id == EntityEvent.SHAKE) {
-			this.miscAnimStates.get("vibrate").start(this.tickCount);
-			this.playSound(ModSoundEvents.TURRET_TREBUCHET_PLATFORM_FAIL);
+			if (!this.isSettingUp() && !this.isTearingDown()) {
+				AnimationState vibrateAnim = this.miscAnimStates.get("vibrate");
+				if (vibrateAnim != null) {
+					vibrateAnim.start(this.tickCount);
+				}
+			}
+
 			return;
 		}
 

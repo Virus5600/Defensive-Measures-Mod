@@ -68,15 +68,15 @@ public record Animation(
 	}
 
 	/**
-	 * Stops the animation if it has finished playing based on the provided tick count.
+	 * Stops the animation if it has finished playing based on the provided entity age in ticks.
 	 *
-	 * @param state     The {@link AnimationState} representing the current state of the animation.
-	 * @param tickCount The current tick count used to determine the elapsed time of the animation.
+	 * @param state      The {@link AnimationState} representing the current state of the animation.
+	 * @param ageInTicks The current age of the entity in ticks (including partial ticks).
 	 */
-	public void stopIfFinished(AnimationState state, int tickCount) {
-		if (!state.isStarted() || this.looping() || this.holdLastFrame) {
+	public void stopIfFinished(AnimationState state, float ageInTicks) {
+		if (state.isStarted() && !this.looping() && !this.holdLastFrame) {
 			long durationMs = (long) (this.definition.lengthInSeconds() * 1000);
-			if (state.getTimeInMillis(tickCount) >= durationMs) {
+			if (state.getTimeInMillis(ageInTicks) >= durationMs) {
 				state.stop();
 			}
 		}

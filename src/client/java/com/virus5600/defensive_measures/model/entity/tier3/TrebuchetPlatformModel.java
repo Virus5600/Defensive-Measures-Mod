@@ -5,7 +5,6 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.world.entity.AnimationState;
 
 import com.virus5600.defensive_measures.animations.Animation;
 import com.virus5600.defensive_measures.animations.entity.CommonTurretAnimation;
@@ -56,7 +55,7 @@ public class TrebuchetPlatformModel extends BaseTurretModel<TrebuchetPlatformRen
 				root,
 				CommonTurretAnimation
 					.createVibrateAnimation(
-						root.getChild("base"),
+						root,
 						1.0F, 1.0F
 					)
 			)

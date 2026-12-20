@@ -2026,7 +2026,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 	}
 
 	public Map<String, AnimationState> getMiscAnimStates() {
-		return Map.copyOf(this.miscAnimStates);
+		return Collections.unmodifiableMap(this.miscAnimStates);
 	}
 
 	// ////////////////////////////// //

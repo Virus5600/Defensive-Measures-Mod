@@ -28,7 +28,6 @@ public class BaseTurretRenderState extends LivingEntityRenderState {
 	public Vec3 eyePos;
 	public Vec3 currentBarrelPos;
 	public int turretLvl;
-	public int tickCount;
 	public boolean hasTarget;
 	public boolean isLockedButNotAttacking;
 	public boolean shooting;

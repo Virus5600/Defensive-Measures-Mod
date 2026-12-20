@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.AnimationState;
 
 import com.virus5600.defensive_measures.DefensiveMeasures;
 import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
@@ -87,8 +88,6 @@ public abstract class BaseTurretRenderer<
 	public void extractRenderState(@NonNull T turretEntity, @NonNull S turretRenderState, float tickProgress) {
 		super.extractRenderState(turretEntity, turretRenderState, tickProgress);
 
-		turretRenderState.tickCount = turretEntity.tickCount;
-
 		turretRenderState.isSettingUp = turretEntity.isSettingUp();
 		turretRenderState.isTearingDown = turretEntity.isTearingDown();
 
@@ -102,15 +101,15 @@ public abstract class BaseTurretRenderer<
 		turretRenderState.deathAnimationState.copyFrom(turretEntity.getDeathAnimationState());
 
 		// Handles the misc animation states...
-		if (!turretRenderState.miscAnimStates.isEmpty()) {
-			turretEntity.getMiscAnimStates().forEach(
-				(name, animState) -> {
-					if (animState != null) {
-						turretRenderState.miscAnimStates.get(name).copyFrom(animState);
-					}
+		turretEntity.getMiscAnimStates().forEach(
+			(name, animState) -> {
+				if (animState != null) {
+					turretRenderState.miscAnimStates
+						.computeIfAbsent(name, _ -> new AnimationState())
+						.copyFrom(animState);
 				}
-			);
-		}
+			}
+		);
 
 		turretRenderState.eyePos = turretEntity.getEyePosition();
 		turretRenderState.currentBarrelPos = turretEntity.getCurrentBarrel(false);

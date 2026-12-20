@@ -120,7 +120,7 @@ public abstract class BaseTurretModel<S extends BaseTurretRenderState> extends B
 	 * any additional animations that don't fit into the other categories and only adds flavor or
 	 * non-essential animations to the turret model.
 	 *
-	 * @implNote The key of the map is the animation name in lowercase. It could be {@code camelCase}, {@code snake_case}, or {@code kebab-case}. The value of the map is the baked animation definition ({@link KeyframeAnimation}).
+	 * @implNote The key of the map is the animation name in lowercase. It could be {@code camelCase}, {@code snake_case}, or {@code kebab-case}. The value of the map is an {@link Animation} wrapper.
 	 */
 	protected final Map<String, Animation> miscAnims = new HashMap<>();
 
@@ -597,10 +597,11 @@ public abstract class BaseTurretModel<S extends BaseTurretRenderState> extends B
 			this.miscAnims.forEach((name, anim) -> {
 				AnimationState animState = state.miscAnimStates.get(name);
 
-				if (animState != null) {
+				if (animState != null && animState.isStarted()) {
+					anim.stopIfFinished(animState, state.ageInTicks);
+
 					if (animState.isStarted()) {
 						anim.anim().apply(animState, state.ageInTicks);
-						anim.stopIfFinished(animState, state.tickCount);
 					}
 				}
 			});
