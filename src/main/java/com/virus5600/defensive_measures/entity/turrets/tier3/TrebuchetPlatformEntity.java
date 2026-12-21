@@ -1,6 +1,7 @@
 package com.virus5600.defensive_measures.entity.turrets.tier3;
 
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -202,13 +204,19 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	private void onConditionFailed(TurretEntity turret, LivingEntity target) {
 		this.armRaisedTicks = 0;
 		this.setArmRaised(false);
+
 		turret.level().broadcastEntityEvent(turret, EntityEvent.SHAKE);
+
 		this.playSound(ModSoundEvents.TURRET_TREBUCHET_PLATFORM_FAIL);
 
 		if (turret.level() instanceof ServerLevel serverLvl) {
-			serverLvl.getServer().getPlayerList().broadcastSystemMessage(
-				Component.literal("Trebuchet Platform at " + turret.blockPosition() + " cannot fire at target " + target.getName().getString() + " due to insufficient headroom."),
-				false
+			serverLvl.sendParticles(
+				new BlockParticleOption(
+					ParticleTypes.BLOCK_MARKER,
+					Blocks.BARRIER.defaultBlockState()
+				),
+				this.getX(), this.getY() + 5.5, this.getZ(),
+				1, 0, 0, 0, 0
 			);
 		}
 	}

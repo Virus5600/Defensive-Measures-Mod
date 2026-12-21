@@ -584,22 +584,10 @@
 	},
 	"turret.trebuchet_platform.fail": {
 		"sounds": [
-			{
-				"name": "item/crossbow/loading_middle1",
-				"pitch": 0.5
-			},
-			{
-				"name": "item/crossbow/loading_middle2",
-				"pitch": 0.5
-			},
-			{
-				"name": "item/crossbow/loading_middle3",
-				"pitch": 0.5
-			},
-			{
-				"name": "item/crossbow/loading_middle4",
-				"pitch": 0.5
-			}
+			"dm:trebuchet_platform/fail1",
+			"dm:trebuchet_platform/fail2",
+			"dm:trebuchet_platform/fail3",
+			"dm:trebuchet_platform/fail4"
 		],
 		"subtitle": "subtitles.turret.trebuchet_platform.fail"
 	}
