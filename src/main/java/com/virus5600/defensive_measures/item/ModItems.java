@@ -423,6 +423,9 @@ public class ModItems {
 			AA_TURRET,
 			FLAME_TURRET,
 			MISSILE_TURRET,
+
+			// TIER 3
+			TREBUCHET_PLATFORM,
 		};
 	}
 }

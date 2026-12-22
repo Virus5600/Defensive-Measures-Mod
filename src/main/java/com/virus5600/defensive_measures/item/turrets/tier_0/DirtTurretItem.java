@@ -1,22 +1,14 @@
 package com.virus5600.defensive_measures.item.turrets.tier_0;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
 import com.virus5600.defensive_measures.entity.turrets.tier0.DirtTurretEntity;
 import com.virus5600.defensive_measures.item.turrets.TurretItem;
 
-import org.jspecify.annotations.NonNull;
-
 import java.lang.reflect.Type;
-import java.util.function.Consumer;
 
 /**
  * The item that spawns the {@link DirtTurretEntity}
@@ -34,18 +26,11 @@ public class DirtTurretItem extends TurretItem {
 		);
 	}
 
+	// //////////////// //
+	// ABSTRACT METHODS //
+	// //////////////// //
+
 	@Override
-	public void appendHoverText(ItemStack stack, @NonNull TooltipContext context, @NonNull TooltipDisplay displayComponent, @NonNull Consumer<Component> textConsumer, @NonNull TooltipFlag type) {
-		super.appendHoverText(stack, context, displayComponent, textConsumer, type);
-
-		for (int i = 1; i <= 3; i++) {
-			textConsumer.accept(
-				Component.translatable("itemTooltip.dm.dirt_turret.line" + i)
-					.withStyle(ChatFormatting.GRAY)
-			);
-		}
-	}
-
 	public float getTurretMaxHealth() {
 		float maxHealth = 0;
 
@@ -55,5 +40,10 @@ public class DirtTurretItem extends TurretItem {
 		}
 
 		return maxHealth;
+	}
+
+	@Override
+	protected String getTurretId() {
+		return "dirt_turret";
 	}
 }

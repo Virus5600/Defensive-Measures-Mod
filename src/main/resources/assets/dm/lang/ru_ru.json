@@ -72,6 +72,8 @@
 	"item.dm.pellet_turret": "Place Pellet Turret",
 	"item.dm.dirt_turret": "Place Dirt Turret",
 
+	"item.dm.trebuchet_platform": "Place Trebuchet Platform",
+
 	"itemTooltip.dm.generic.health" : "Health: %.1f / %.1f (%.2f%%)",
 
 	"itemTooltip.dm.cannon_turret.line1" : "Range: 3-30 blocks",
@@ -109,6 +111,7 @@
 	"itemTooltip.dm.trebuchet_platform.line1" : "Range: 16-128 blocks",
 	"itemTooltip.dm.trebuchet_platform.line2" : "Firing Arc: X: ±360° | Y: -90° to +90°",
 	"itemTooltip.dm.trebuchet_platform.line3" : "Reload Time: 15 second",
+	"itemTooltip.dm.trebuchet_platform.warn1": "Requires 3 blocks of overhead clearance to fire",
 
 	"entity.dm.anti_tank_hawkins" : "(Thrown) Hawkins Anti-Tank",
 

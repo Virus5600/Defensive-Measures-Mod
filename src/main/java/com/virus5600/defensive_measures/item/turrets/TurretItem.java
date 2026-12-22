@@ -7,10 +7,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
@@ -71,9 +73,9 @@ import java.util.function.Consumer;
  * @author <a href="https://github.com/Virus5600">Virus5600</a>
  */
 public abstract class TurretItem extends Item {
-	protected final EntityType<?> type;
 	private static final Map<EntityType<? extends Mob>, TurretItem> TURRETS = new HashMap<>();
 
+	protected final EntityType<?> type;
 
 	public TurretItem(EntityType<? extends Mob> type, Properties settings) {
 		super(
@@ -234,6 +236,30 @@ public abstract class TurretItem extends Item {
 				).withStyle(ChatFormatting.RED)
 			);
 		}
+
+		// TOOLTIP LINES - INFO
+		for (int i = 1; i <= this.getTurretTooltipLines(); i++) {
+			textConsumer.accept(
+				Component.translatable("itemTooltip.dm." + this.getTurretId() + ".line" + i)
+					.withStyle(ChatFormatting.GRAY)
+			);
+		}
+
+		// TOOLTIP LINES - WARNINGS
+		for (int i = 1; i <= this.getTurretTooltipWarnings(); i++) {
+			String warnKey = "itemTooltip.dm." + this.getTurretId() + ".warn" + i;
+			if (!Language.getInstance().has(warnKey)) {
+				break;
+			}
+
+			MutableComponent warnComponent = Component.translatable(warnKey);
+			if (warnComponent.getString().isEmpty()) {
+				break;
+			}
+			else {
+				textConsumer.accept(warnComponent.withStyle(ChatFormatting.RED));
+			}
+		}
 	}
 
 	/**
@@ -333,5 +359,44 @@ public abstract class TurretItem extends Item {
 		}
 	}
 
+	// ////////////// //
+	// CUSTOM METHODS //
+	// ////////////// //
+
+	/**
+	 * Gets the number of lines to display in the turret tooltip. Default is 3.
+	 *
+	 * @return {@code int} The number of lines to display in the turret tooltip.
+	 */
+	protected int getTurretTooltipLines() {
+		return 3;
+	}
+
+	/**
+	 * Gets the number of warning lines to display in the turret tooltip. Default is 0.
+	 *
+	 * @return {@code int} The number of warning lines to display in the turret tooltip.
+	 */
+	protected int getTurretTooltipWarnings() {
+		return 0;
+	}
+
+	// //////////////// //
+	// ABSTRACT METHODS //
+	// //////////////// //
+
+	/**
+	 * Gets the maximum health of the turret. This is used to display the health in the tooltip.
+	 *
+	 * @return {@code float} The maximum health of the turret.
+	 */
 	protected abstract float getTurretMaxHealth();
+
+	/**
+	 * Gets the turret ID of the turret. This is used in tandem with getting the
+	 * turret's tooltip lines to display the correct tooltip for the turret.
+	 *
+	 * @return {@code String} The turret ID of the turret.
+	 */
+	protected abstract String getTurretId();
 }
