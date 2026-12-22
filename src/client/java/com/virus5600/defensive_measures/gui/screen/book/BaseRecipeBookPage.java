@@ -1,6 +1,6 @@
 package com.virus5600.defensive_measures.gui.screen.book;
 
-import com.virus5600.defensive_measures.gui.screen.book.overlay.BaseOverlayRecipeComponent;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,6 +18,8 @@ import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
+
+import com.virus5600.defensive_measures.gui.screen.book.overlay.BaseOverlayRecipeComponent;
 
 import java.util.List;
 import java.util.Objects;
@@ -258,10 +260,10 @@ public class BaseRecipeBookPage {
 
 			for(BaseRecipeButton animatedResultButton : this.buttons) {
 				if (animatedResultButton.mouseClicked(click, doubled)) {
-					if (click.button() == 0) {
+					if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 						this.lastClickedRecipe = animatedResultButton.getCurrentId();
 						this.resultCollection = animatedResultButton.getCollection();
-					} else if (click.button() == 1 && !this.overlay.isVisible() && !animatedResultButton.hasSingleResult()) {
+					} else if (click.button() == InputConstants.MOUSE_BUTTON_RIGHT && !this.overlay.isVisible() && !animatedResultButton.hasSingleResult()) {
 						this.overlay.init(
 							animatedResultButton.getCollection(), contextParameterMap, this.isFiltering,
 							animatedResultButton.getX(), animatedResultButton.getY(),

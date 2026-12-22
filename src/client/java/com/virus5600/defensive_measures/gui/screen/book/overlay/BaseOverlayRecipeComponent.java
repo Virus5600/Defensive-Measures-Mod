@@ -1,5 +1,6 @@
 package com.virus5600.defensive_measures.gui.screen.book.overlay;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -17,6 +18,7 @@ import com.virus5600.defensive_measures.DefensiveMeasures;
 import org.jspecify.annotations.Nullable;
 
 import com.google.common.collect.Lists;
+
 import java.util.Collections;
 import java.util.List;
 
@@ -187,7 +189,7 @@ public class BaseOverlayRecipeComponent implements GuiEventListener, Renderable 
 	}
 
 	public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
-		if (event.button() == 0) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			for (BaseOverlayRecipeButton btn : this.recipeButtons) {
 				if (btn.mouseClicked(event, doubleClick)) {
 					this.lastRecipeClicked = btn.getRecipeDisplayId();

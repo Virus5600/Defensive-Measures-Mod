@@ -1,5 +1,6 @@
 package com.virus5600.defensive_measures.gui.screen.book;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.ClientRecipeBook;
@@ -20,13 +21,14 @@ import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
+
+import org.jspecify.annotations.NonNull;
 
 /**
  * A button that represents a recipe collection in the recipe book.
@@ -206,7 +208,8 @@ public class BaseRecipeButton extends AbstractWidget {
 	}
 
 	protected boolean isValidClickButton(final MouseButtonInfo buttonInfo) {
-		return buttonInfo.button() == 0 || buttonInfo.button() == 1;
+		return buttonInfo.button() == InputConstants.MOUSE_BUTTON_LEFT
+			|| buttonInfo.button() == InputConstants.MOUSE_BUTTON_RIGHT;
 	}
 
 	// ///////////// //
