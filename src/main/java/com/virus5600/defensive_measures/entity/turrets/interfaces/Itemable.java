@@ -1,5 +1,6 @@
 package com.virus5600.defensive_measures.entity.turrets.interfaces;
 
+import com.virus5600.defensive_measures._helper.RegistryHelper;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -116,6 +117,16 @@ public interface Itemable {
 		// Handling turret related stuff
 		if (entity instanceof TurretEntity turretEntity) {
 			nbtCompound.putInt("TurretLevel", turretEntity.getTrackedLevel());
+		}
+
+		// Handling UsesBlockProjectile related stuff
+		if (entity instanceof UsesBlockProjectile ubp) {
+			nbtCompound.putString(
+				"CurrentAmmo",
+				RegistryHelper
+					.getIdentifier(ubp.getCurrentAmmo())
+					.toString()
+			);
 		}
 
 		stack.set(DataComponents.CUSTOM_DATA, CustomData.of(nbtCompound));

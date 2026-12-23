@@ -1,7 +1,9 @@
 package com.virus5600.defensive_measures.entity.turrets.tier3;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
@@ -36,8 +39,10 @@ import com.virus5600.defensive_measures.configs.records.block.EntityBlockAttribu
 import com.virus5600.defensive_measures.entity.ModEntities;
 import com.virus5600.defensive_measures.entity.TurretMaterial;
 import com.virus5600.defensive_measures.entity.ai.goal.ProjectileAttackGoal;
+import com.virus5600.defensive_measures.entity.ai.goal.TargetOtherTeamGoal;
 import com.virus5600.defensive_measures.entity.projectiles.BlockProjectileEntity;
 import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
+import com.virus5600.defensive_measures.entity.turrets.interfaces.IndirectFireTurret;
 import com.virus5600.defensive_measures.entity.turrets.interfaces.UsesBlockProjectile;
 import com.virus5600.defensive_measures.item.ModItems;
 import com.virus5600.defensive_measures.sound.ModSoundEvents;
@@ -93,7 +98,7 @@ import java.util.Map;
  * @since 1.2.0-beta
  * @author <a href="https://github.com/Virus5600">Virus5600</a>
  */
-public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockProjectile {
+public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockProjectile, IndirectFireTurret {
 	private static final EntityDimensions RAISED_DIMENSIONS = EntityDimensions.scalable(3.0F, 8.0F)
 		.withEyeHeight(ModEntities.TREBUCHET_PLATFORM.getDimensions().eyeHeight());
 	private static final EntityDataAccessor<ItemStack> CURRENT_AMMO;
@@ -183,11 +188,12 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 
 	@Override
 	protected NearestAttackableTargetGoal<?> getActiveTargetGoal() {
-		return new NearestAttackableTargetGoal<>(
-			this, Mob.class, 10,
-			false, false,
-			this::targetPredicate
-		);
+		return this.createIndirectTargetGoal(Mob.class, 10, this::targetPredicate);
+	}
+
+	@Override
+	protected TargetOtherTeamGoal getActiveTargetOtherTeamGoal() {
+		return new TargetOtherTeamGoal(this, false);
 	}
 
 	public static AttributeSupplier.Builder setAttributes() {
@@ -418,28 +424,10 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 	}
 
 	public TurretProjectileVelocity getProjectileVelocityData(LivingEntity target) {
-		float dist = (float) this.position()
-			.distanceTo(target.position());
-
-		float maxRange = this.getMaxAttackRange();
-		float minRange = this.getMinAttackRange();
-
-		float launchAngle;
-
-		try {
-			launchAngle = (float) MathUtil.getArtilleryAngle(
-				45, 75,
-				minRange, maxRange,
-				dist
-			);
-		} catch (IllegalArgumentException e) {
-			launchAngle = 45f;
-		}
-
 		return TurretProjectileVelocity
 			.init(this)
 			.setParabolic(true)
-			.setLaunchAngle(launchAngle)
+			.setLaunchAngle(this.getLaunchAngle(target))
 			.setVelocity(target)
 			.setUncertainty(0.05f)
 			;
@@ -513,6 +501,46 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		return this;
 	}
 
+	// IndirectFireTurret //
+
+	@Override
+	public double getProjectileGravity() {
+		this.updateCurrentAmmo(this.currentAmmo);
+		return this.currentAmmoAttr.gravity();
+	}
+
+	@Override
+	public double getProjectileDrag() {
+		this.updateCurrentAmmo(this.currentAmmo);
+		return this.currentAmmoAttr.drag();
+	}
+
+	@Override
+	public float getLaunchAngle(LivingEntity target) {
+		float dist = (float) this.position().distanceTo(target.position());
+		try {
+			return (float) MathUtil.getArtilleryAngle(
+				45, 75,
+				this.getMinAttackRange(), this.getMaxAttackRange(),
+				dist
+			);
+		} catch (IllegalArgumentException e) {
+			return 45.0F;
+		}
+	}
+
+	@Override
+	public double getArcHitTolerance() {
+		this.updateCurrentAmmo(this.currentAmmo);
+		double minTolerance = this.getMinArcHitTolerance();
+
+		if (this.currentAmmoAttr.explosive().enabled()) {
+			return Math.max(minTolerance, this.currentAmmoAttr.explosive().effectiveRadius());
+		}
+
+		return minTolerance;
+	}
+
 	// /////////////////////////////// //
 	// CUSTOM DATA READING AND WRITING //
 	// /////////////////////////////// //
@@ -533,6 +561,23 @@ public class TrebuchetPlatformEntity extends TurretEntity implements UsesBlockPr
 		currentAmmoStack.setCount(1);
 
 		view.store("current_ammo", ItemStack.CODEC, currentAmmoStack);
+	}
+
+	@Override
+	public void copyDataToStack(ItemStack stack) {
+		super.copyDataToStack(stack);
+
+		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+
+		if (data == null) {
+			data = CustomData.EMPTY;
+		}
+
+		data = data.update((oldCompound) -> {
+			oldCompound.putString("current_ammo", RegistryHelper.getIdentifier(this.currentAmmo).toString());
+		});
+
+		stack.set(DataComponents.CUSTOM_DATA, data);
 	}
 
 	// /////////////////// //

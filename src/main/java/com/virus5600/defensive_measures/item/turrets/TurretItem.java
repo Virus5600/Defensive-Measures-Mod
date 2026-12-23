@@ -43,6 +43,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
+import com.virus5600.defensive_measures.entity.turrets.interfaces.UsesBlockProjectile;
 
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -211,6 +212,7 @@ public abstract class TurretItem extends Item {
 	public void appendHoverText(ItemStack stack, @NonNull TooltipContext context, @NonNull TooltipDisplay displayComponent, @NonNull Consumer<Component> textConsumer, @NonNull TooltipFlag type) {
 		int maxHealth = (int) this.getTurretMaxHealth();
 		int currentHealth = maxHealth;
+		String ammoName = null;
 
 		CustomData nbtComponent = stack.get(DataComponents.CUSTOM_DATA);
 		CompoundTag nbt;
@@ -223,6 +225,16 @@ public abstract class TurretItem extends Item {
 
 			if (nbt.contains("MaxHealth")) {
 				maxHealth = (int) nbt.getFloatOr("MaxHealth", 0.0F);
+			}
+
+			if (nbt.contains("CurrentAmmo")) {
+				Identifier ammoId = Identifier.tryParse(nbt.getString("CurrentAmmo").orElse(""));
+
+				if (ammoId != null) {
+					ammoName = BuiltInRegistries.ITEM.getOptional(ammoId)
+						.map(item -> item.getName(new ItemStack(item)).getString())
+						.orElse(null);
+				}
 			}
 		}
 
@@ -259,6 +271,16 @@ public abstract class TurretItem extends Item {
 			else {
 				textConsumer.accept(warnComponent.withStyle(ChatFormatting.RED));
 			}
+		}
+
+		// If NBT has a "CurrentAmmo" tag, display it in the tooltip
+		if (ammoName != null && !ammoName.isEmpty()) {
+			textConsumer.accept(
+				Component.translatable(
+					"itemTooltip.dm.generic.ammo",
+					ammoName
+				).withStyle(ChatFormatting.AQUA)
+			);
 		}
 	}
 
@@ -349,6 +371,14 @@ public abstract class TurretItem extends Item {
 						.ifSuccess(entity::addEffect);
 				}
 			});
+
+			// Sets the current ammo of the turret if it implements UsesBlockProjectile
+			if (entity instanceof UsesBlockProjectile ubp) {
+				nbt.getString("CurrentAmmo")
+					.map(Identifier::tryParse)
+					.flatMap(BuiltInRegistries.ITEM::getOptional)
+					.ifPresent(ubp::updateCurrentAmmo);
+			}
 		}
 
 		// Handling turret related stuff

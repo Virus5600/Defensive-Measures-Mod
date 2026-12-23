@@ -1,5 +1,6 @@
 package com.virus5600.defensive_measures.entity.turrets.tier0;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -344,6 +346,23 @@ public class DirtTurretEntity extends TurretEntity implements UsesBlockProjectil
 		currentAmmoStack.setCount(1);
 
 		view.store("current_ammo", ItemStack.CODEC, currentAmmoStack);
+	}
+
+	@Override
+	public void copyDataToStack(ItemStack stack) {
+		super.copyDataToStack(stack);
+
+		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+
+		if (data == null) {
+			data = CustomData.EMPTY;
+		}
+
+		data = data.update((oldCompound) -> {
+			oldCompound.putString("current_ammo", RegistryHelper.getIdentifier(this.currentAmmo).toString());
+		});
+
+		stack.set(DataComponents.CUSTOM_DATA, data);
 	}
 
 	// /////////////////// //

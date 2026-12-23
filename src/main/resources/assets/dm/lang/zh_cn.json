@@ -75,6 +75,7 @@
 	"item.dm.trebuchet_platform": "Place Trebuchet Platform",
 
 	"itemTooltip.dm.generic.health" : "Health: %.1f / %.1f (%.2f%%)",
+	"itemTooltip.dm.generic.ammo" : "Ammo: %s",
 
 	"itemTooltip.dm.cannon_turret.line1" : "Range: 3-30 blocks",
 	"itemTooltip.dm.cannon_turret.line2" : "Firing Arc: X: ±360° | Y: -20° to 22.5°",

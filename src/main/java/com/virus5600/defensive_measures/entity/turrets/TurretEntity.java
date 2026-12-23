@@ -434,7 +434,7 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 
 		// Targets
 		this.targetSelector.addGoal(1, this.getActiveTargetGoal());
-		this.targetSelector.addGoal(3, new TargetOtherTeamGoal(this));
+		this.targetSelector.addGoal(3, this.getActiveTargetOtherTeamGoal());
 	}
 
 	/**
@@ -464,6 +464,18 @@ public abstract class TurretEntity extends Mob implements Itemable, RangedAttack
 			true, false,
 			this::targetPredicate
 		);
+	}
+
+	/**
+	 * A method that returns the {@link TargetOtherTeamGoal} of this turret. By default,
+	 * this method returns an instance of {@link TargetOtherTeamGoal} that targets entities
+	 * from other teams. This method can be overridden to change the target type, target chance,
+	 * and whether to check visibility and reachability of the target.
+	 *
+	 * @return {@link TargetOtherTeamGoal}
+	 */
+	protected TargetOtherTeamGoal getActiveTargetOtherTeamGoal() {
+		return new TargetOtherTeamGoal(this);
 	}
 
 	/**

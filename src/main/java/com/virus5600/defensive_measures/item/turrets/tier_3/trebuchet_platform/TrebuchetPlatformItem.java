@@ -35,7 +35,6 @@ public class TrebuchetPlatformItem extends TurretItem {
 		return 1;
 	}
 
-
 	// //////////////// //
 	// ABSTRACT METHODS //
 	// //////////////// //

@@ -162,22 +162,22 @@
 		"sounds": [
 			{
 				"name": "dig/grass1",
-				"volume": 1.5,
+				"volume": 1,
 				"pitch": 0.75
 			},
 			{
 				"name": "dig/grass2",
-				"volume": 1.5,
+				"volume": 1,
 				"pitch": 0.75
 			},
 			{
 				"name": "dig/grass3",
-				"volume": 1.5,
+				"volume": 1,
 				"pitch": 0.75
 			},
 			{
 				"name": "dig/grass4",
-				"volume": 1.5,
+				"volume": 1,
 				"pitch": 0.75
 			}
 		],
@@ -557,11 +557,27 @@
 
 	"turret.trebuchet_platform.hurt": {
 		"sounds": [
+			"mob/zombie/wood1",
+			"mob/zombie/wood2",
+			"mob/zombie/wood3",
+			"mob/zombie/wood4"
 		],
 		"subtitle": "subtitles.turret.trebuchet_platform.hurt"
 	},
 	"turret.trebuchet_platform.destroyed": {
 		"sounds": [
+			{
+				"name": "mob/zombie/woodbreak",
+				"pitch": 0.95
+			},
+			{
+				"name": "mob/zombie/woodbreak",
+				"pitch": 1.00
+			},
+			{
+				"name": "mob/zombie/woodbreak",
+				"pitch": 1.05
+			}
 		],
 		"subtitle": "subtitles.turret.trebuchet_platform.destroyed"
 	},
