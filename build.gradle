@@ -172,3 +172,38 @@ processResources {
 	exclude 'resource-support/**'
 	includeEmptyDirs = false
 }
+
+/**
+ * Syncs the Requirements section in README.md from gradle.properties and fabric.mod.json.
+ */
+tasks.register('updateReadmeRequirements') {
+	doLast {
+		def modMeta = new groovy.json.JsonSlurper().parse(file('src/main/resources/fabric.mod.json'))
+		def javaReq = (modMeta.depends?.java ?: '>=25').toString()
+		def javaMatcher = (javaReq =~ /\d+/)
+		def javaVersion = javaMatcher.find() ? javaMatcher.group(0) : '25'
+
+		def readmeFile = file('README.md')
+		def content = readmeFile.getText('UTF-8')
+		def nl = content.contains('\r\n') ? '\r\n' : '\n'
+
+		def block = [
+			'<!-- REQUIREMENTS:START -->',
+			"- **Minecraft:** `${project.minecraft_version}`",
+			"- **Java:** `${javaVersion}` or higher",
+			"- **Mod Loader:** [Fabric Loader](https://fabricmc.net/) (`>= ${project.loader_version}`) or [Quilt](https://quiltmc.org/)",
+			"- **Required Dependency:** [Fabric API](https://modrinth.com/mod/fabric-api) (`>= ${project.fabric_api_version}`) *(or Quilted Fabric API on Quilt)*",
+			"- **Optional:** [Mod Menu](https://modrinth.com/mod/modmenu), [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) / [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map)",
+			'<!-- REQUIREMENTS:END -->'
+		].join(nl)
+
+		def pattern = java.util.regex.Pattern.compile('<!-- REQUIREMENTS:START -->.*?<!-- REQUIREMENTS:END -->', java.util.regex.Pattern.DOTALL)
+		def matcher = pattern.matcher(content)
+		if (!matcher.find()) {
+			throw new GradleException('README.md is missing <!-- REQUIREMENTS:START --> / <!-- REQUIREMENTS:END --> markers.')
+		}
+
+		readmeFile.setText(matcher.replaceFirst(java.util.regex.Matcher.quoteReplacement(block)), 'UTF-8')
+		println('Updated README.md requirements.')
+	}
+}
