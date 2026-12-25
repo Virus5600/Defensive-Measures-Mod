@@ -84,7 +84,7 @@ import java.util.Map;
  *     <li><b>Fire Ticks:</b> 2.5 seconds</li>
  *     <li><b>Flame Duration:</b> 1.5 seconds</li>
  *     <li><b>Damage Interval:</b> 0.5 seconds</li>
- *     <li><b>Ignore Armore:</b> Yes</li>
+ *     <li><b>Ignore Armor:</b> Yes</li>
  * </ul>
  *
  * @see TurretEntity

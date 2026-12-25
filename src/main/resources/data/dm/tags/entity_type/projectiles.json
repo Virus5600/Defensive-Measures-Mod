@@ -6,6 +6,8 @@
 		"dm:mg_bullet",
 		"dm:flak_projectile",
 		"dm:flammable_aerosol",
-		"dm:micro_missile"
+		"dm:micro_missile",
+		"dm:anti_tank_hawkins",
+		"dm:block_projectile"
 	]
 }

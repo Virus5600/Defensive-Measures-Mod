@@ -107,7 +107,7 @@ public abstract class BaseRecipeBookScreen<T extends RecipeBookMenu> extends Abs
 
 		this.updateRecipeBookTooltip();
 
-		this.addUpdatebleWidget(this.recipeBookBtn, this::getRecipeBookButtonPos);
+		this.addUpdatableWidget(this.recipeBookBtn, this::getRecipeBookButtonPos);
 		this.addWidget(this.getRecipeBook());
 	}
 
@@ -126,7 +126,7 @@ public abstract class BaseRecipeBookScreen<T extends RecipeBookMenu> extends Abs
 
 		btn.setTooltip(Tooltip.create(Component.translatable("gui.recipebook.close")));
 
-		this.addUpdatebleWidget(btn, BaseRecipeBookScreen::getCloseButtonPos);
+		this.addUpdatableWidget(btn, BaseRecipeBookScreen::getCloseButtonPos);
 	}
 
 	// /////// //
@@ -334,7 +334,7 @@ public abstract class BaseRecipeBookScreen<T extends RecipeBookMenu> extends Abs
 	 * @apiNote This method adds the widget to the {@link #widgets} field and in a private
 	 * {@code renderer} field under the {@link net.minecraft.client.gui.screens.Screen Screen} class.
 	 */
-	protected final AbstractWidget addUpdatebleWidget(final AbstractWidget widget, final UpdateScreenPosition lambda) {
+	protected final AbstractWidget addUpdatableWidget(final AbstractWidget widget, final UpdateScreenPosition lambda) {
 		this.widgets.put(widget, lambda);
 
 		return super.addRenderableWidget(widget);

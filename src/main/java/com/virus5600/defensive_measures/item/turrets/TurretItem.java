@@ -26,6 +26,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -76,7 +77,7 @@ import java.util.function.Consumer;
 public abstract class TurretItem extends Item {
 	private static final Map<EntityType<? extends Mob>, TurretItem> TURRETS = new HashMap<>();
 
-	protected final EntityType<?> type;
+	protected final EntityType<? extends Mob> type;
 
 	public TurretItem(EntityType<? extends Mob> type, Properties settings) {
 		super(
@@ -183,23 +184,13 @@ public abstract class TurretItem extends Item {
 		return TURRETS.values();
 	}
 
-	public EntityType<?> getEntityType(@Nullable CompoundTag nbt) {
+	public EntityType<? extends Mob> getEntityType(@Nullable CompoundTag nbt) {
 		if (nbt != null && nbt.contains("EntityTag")) {
 			CompoundTag nbtCompound = nbt.getCompound("EntityTag")
 				.orElse(null);
 
 			if (nbtCompound != null && nbtCompound.contains("id")) {
-				String id = nbtCompound.getString("id")
-					.orElse("");
-
-				Optional<EntityType<?>> entityType = (
-					id.isEmpty() ?
-						Optional.of(this.type)
-						: Optional.of(
-							BuiltInRegistries.ENTITY_TYPE
-							.getValue(Identifier.parse(id))
-					)
-				);
+				Optional<EntityType<? extends Mob>> entityType = Optional.of(this.type);
 
 				return entityType.orElse(this.type);
 			}
@@ -411,16 +402,23 @@ public abstract class TurretItem extends Item {
 		return 0;
 	}
 
-	// //////////////// //
-	// ABSTRACT METHODS //
-	// //////////////// //
-
 	/**
 	 * Gets the maximum health of the turret. This is used to display the health in the tooltip.
 	 *
 	 * @return {@code float} The maximum health of the turret.
 	 */
-	protected abstract float getTurretMaxHealth();
+	protected float getTurretMaxHealth() {
+		if (DefaultAttributes.hasSupplier(this.type)) {
+			return (float) DefaultAttributes.getSupplier(this.type)
+				.getBaseValue(Attributes.MAX_HEALTH);
+		}
+
+		return 0.0F;
+	}
+
+	// //////////////// //
+	// ABSTRACT METHODS //
+	// //////////////// //
 
 	/**
 	 * Gets the turret ID of the turret. This is used in tandem with getting the

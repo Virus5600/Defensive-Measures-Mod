@@ -4,11 +4,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Rarity;
 
-import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
 import com.virus5600.defensive_measures.entity.turrets.tier0.DirtTurretEntity;
 import com.virus5600.defensive_measures.item.turrets.TurretItem;
-
-import java.lang.reflect.Type;
 
 /**
  * The item that spawns the {@link DirtTurretEntity}
@@ -29,18 +26,6 @@ public class DirtTurretItem extends TurretItem {
 	// //////////////// //
 	// ABSTRACT METHODS //
 	// //////////////// //
-
-	@Override
-	public float getTurretMaxHealth() {
-		float maxHealth = 0;
-
-		Type superClass = this.type.getClass().getGenericSuperclass();
-		if (superClass instanceof TurretEntity) {
-			maxHealth = ((DirtTurretEntity) superClass).getMaxHealth();
-		}
-
-		return maxHealth;
-	}
 
 	@Override
 	protected String getTurretId() {

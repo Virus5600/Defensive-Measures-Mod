@@ -1,0 +1,9 @@
+{
+	"values": [
+		"dm:missile_turret",
+		"dm:missile_turret_base",
+		"dm:missile_turret_column",
+		"dm:missile_turret_battery",
+		"dm:missile_turret_radar"
+	]
+}

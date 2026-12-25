@@ -2,6 +2,7 @@
 	"values": [
 		"#dm:tier_0_turrets",
 		"#dm:tier_1_turrets",
-		"#dm:tier_2_turrets"
+		"#dm:tier_2_turrets",
+		"#dm:tier_3_turrets"
 	]
 }

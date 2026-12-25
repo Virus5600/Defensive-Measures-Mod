@@ -6,15 +6,12 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.CookingFuel;
 
-import com.virus5600.defensive_measures.entity.turrets.TurretEntity;
 import com.virus5600.defensive_measures.entity.turrets.tier1.BallistaTurretEntity;
 import com.virus5600.defensive_measures.item.turrets.TurretItem;
 
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
-
-import java.lang.reflect.Type;
 
 /**
  * The item that spawns the {@link BallistaTurretEntity Ballista Turret}.
@@ -46,18 +43,6 @@ public class BallistaTurretItem extends TurretItem {
 	// //////////////// //
 	// ABSTRACT METHODS //
 	// //////////////// //
-
-	@Override
-	public float getTurretMaxHealth() {
-		float maxHealth = 0;
-
-		Type superClass = this.type.getClass().getGenericSuperclass();
-		if (superClass instanceof TurretEntity) {
-			maxHealth = ((BallistaTurretEntity) superClass).getMaxHealth();
-		}
-
-		return maxHealth;
-	}
 
 	@Override
 	protected String getTurretId() {

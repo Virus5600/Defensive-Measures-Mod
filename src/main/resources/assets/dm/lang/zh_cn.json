@@ -148,7 +148,7 @@
 	"death.attack.electricity": "%1$s learned that quartz conducts electricity the hard way.",
 	"death.attack.electricity.player": "%1$s was piezoelectrically persuaded to let go by %2$s",
 
-	"death.attack.secondary_explosion": "%1$1 died from a secondary explosion.",
+	"death.attack.secondary_explosion": "%1$s died from a secondary explosion.",
 	"death.attack.secondary_explosion.player": "%1$s died standing near %2$s.",
 
 	"death.attack.thrown_flame": "%1$s got cooked by %2$s.",
@@ -233,10 +233,13 @@
 	"tag.item.dm.tier_2_turrets" : "Tier 2 Turrets",
 	"tag.item.dm.tier_3_turrets" : "Tier 3 Turrets",
 	"tag.item.dm.turrets" : "Turrets",
+	"tag.item.dm.equipments" : "Equipments",
 	"tag.item.dm.turret_removers" : "Turret Removers",
+	"tag.item.dm.metal_detectors" : "Metal Detectors",
+
 	"tag.item.dm.turret_remover_repairable" : "Turret Remover Repairable",
-	"tag.item.dm.iron_metal_detector_repairable" : "Turret Remover Repairable",
-	"tag.item.dm.netherite_metal_detector_repairable" : "Turret Remover Repairable",
+	"tag.item.dm.iron_metal_detector_repairable" : "Iron Metal Detector Repairable",
+	"tag.item.dm.netherite_metal_detector_repairable" : "Netherite Metal Detector Repairable",
 
 	"tag.item.dm.dirt" : "Dirt Items",
 
@@ -244,6 +247,7 @@
 	"tag.item.dm.turret_item_ammo.trebuchet_platform_blacklisted_ammo": "Disallowed Trebuchet Platform Turret Ammo",
 
 	"tag.entity.dm.flying_hostiles" : "Flying Hostiles",
+	"tag.entity.dm.heavy_entities" : "Heavy Entities",
 	"tag.entity.dm.projectiles" : "Defensive Measures Projectiles",
 	"tag.entity.dm.tier_0_turrets" : "Tier 0 Turrets",
 	"tag.entity.dm.tier_1_turrets" : "Tier 1 Turrets",
@@ -260,6 +264,9 @@
 	"tag.block.dm.traps" : "Trap Blocks",
 	"tag.block.dm.wood" : "Wooden Blocks",
 	"tag.block.dm.electric_fence" : "Electric Fence",
+	"tag.block.dm.explosives" : "Explosive Blocks",
+	"tag.block.dm.landmines" : "Landmines",
+	"tag.block.dm.metal_detectable" : "Metal Detectable Blocks",
 
 	"container.dm.turret_assembly_station": "Assembling",
 	"container.dm.workshop": "Creating",

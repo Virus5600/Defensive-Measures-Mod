@@ -1,4 +1,4 @@
-package com.virus5600.defensive_measures.behvaior.block.dispenser;
+package com.virus5600.defensive_measures.behavior.block.dispenser;
 
 import com.virus5600.defensive_measures.block.ModBlocks;
 import com.virus5600.defensive_measures.block.traps.tier3.AntiTankMineHawkinsBlock;

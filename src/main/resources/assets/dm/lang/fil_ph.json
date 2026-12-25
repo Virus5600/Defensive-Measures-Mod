@@ -1,0 +1,293 @@
+{
+	"itemGroup.dm.defensive_measures.items" : "Hakbang na Pangdepensa - Mga Bagay",
+	"itemGroup.dm.defensive_measures.equipments" : "Hakbang na Pangdepensa - Kagamitan",
+	"itemGroup.dm.defensive_measures.traps" : "Hakbang na Pangdepensa - Patibong",
+	"itemGroup.dm.defensive_measures.turrets" : "Hakbang na Pangdepensa - Tore",
+
+	"block.dm.bolt_head" : "Ulo ng Palaso",
+	"block.dm.electric_fence" : "De-kuryenteng Bakod",
+	"block.dm.anti_personnel_mine_m14": "Minang Pangontra sa Tao (M14)",
+	"block.dm.anti_tank_mine_hawkins": "Minang Pangontra sa Tangke (Hawkins)",
+
+	"block.dm.turret_assembly_station": "Istasyong Pangbuo ng Tore",
+	"block.dm.workshop": "Pagawaan",
+	"block.dm.fabrication_matrix": "Matris ng Pabrikasyon",
+
+	"block.dm.steel_block": "Bloke ng Asero",
+
+	"item.dm.gear": "Enggranahe",
+	"item.dm.steel_block": "Bloke ng Asero",
+	"item.dm.steel_ingot": "Baretang Asero",
+	"item.dm.steel_drop": "Butil ng Asero",
+
+	"item.dm.bolt_head": "Ulo ng Palaso",
+	"item.dm.electric_fence": "De-kuryenteng Bakod",
+	"item.dm.anti_personnel_mine_m14": "Minang Pangontra sa Tao (M14)",
+	"item.dm.anti_tank_mine_hawkins": "Minang Pangontra sa Tangke (Hawkins)",
+
+	"item.dm.turret_assembly_station": "Istasyong Pangbuo ng Tore",
+	"item.dm.workshop": "Pagawaan",
+	"item.dm.fabrication_matrix": "Matris ng Pabrikasyon",
+
+	"item.dm.turret_remover": "Pangtanggal ng Tore",
+
+	"item.dm.iron_metal_detector": "Detektor ng Metal na Bakal",
+	"item.dm.netherite_metal_detector": "Detektor ng Metal na Netherita",
+
+	"item.dm.cannon_base" : "Patungan ng Kanyon",
+	"item.dm.cannon_stand" : "Tindigan ng Kanyon",
+	"item.dm.unfinished_cannon_head" : "Ulo ng Kanyon na Kulang",
+	"item.dm.cannon_head" : "Ulo ng Kanyon",
+	"item.dm.cannon_turret" : "Maglagay ng Kanyon",
+
+	"item.dm.ballista_base" : "Patungan ng Ballista",
+	"item.dm.ballista_base_with_stand" : "Patungan ng Ballista na may Tindigan",
+	"item.dm.ballista_bow" : "Pana ng Ballista",
+	"item.dm.ballista_bolt" : "Palaso ng Ballista",
+	"item.dm.ballista" : "Maglagay ng Ballista",
+
+	"item.dm.mg_ammo_case" : "Kaso ng Bala",
+	"item.dm.mg_ammo_rounds" : "Mga Bala",
+	"item.dm.mg_base" : "Patungan ng MG",
+	"item.dm.mg_head" : "Ulo ng MG",
+	"item.dm.mg_stand" : "Tindigan ng MG",
+	"item.dm.mg_turret" : "Maglagay ng MG",
+
+	"item.dm.aa_turret": "Maglagay ng Pangontrang Himpapawid",
+	"item.dm.aa_turret_base": "Ekis na Tungtungan ng Pangontrang Himpapawid",
+	"item.dm.aa_turret_traverse_platform": "Platapormang Pang-ikot ng Pangontrang Himpapawid",
+	"item.dm.aa_turret_gun_barrel": "Bariles ng Baril ng Pangontrang Himpapawid",
+
+	"item.dm.flame_turret": "Maglagay ng Tagabuga ng Apoy",
+	"item.dm.flame_turret_base": "Patungan ng Tagabuga ng Apoy",
+	"item.dm.flame_turret_head": "Kupola ng Tagabuga ng Apoy",
+	"item.dm.flame_turret_nozzle": "Nguso ng Tagabuga ng Apoy",
+
+	"item.dm.missile_turret": "Maglagay ng Taga-tira ng Misil",
+	"item.dm.missile_turret_base": "Patungan ng Taga-tira ng Misil",
+	"item.dm.missile_turret_column": "Haliging Tindigan ng Taga-tira ng Misil",
+	"item.dm.missile_turret_battery": "Baterya ng Taga-tira ng Misil",
+	"item.dm.missile_turret_radar": "Radar ng Taga-tira ng Misil",
+
+	"item.dm.pellet_turret": "Maglagay ng Tagahagis ng Bulitas",
+	"item.dm.dirt_turret": "Maglagay ng Lupang Tore",
+
+	"item.dm.trebuchet_platform": "Maglagay ng Trebuket",
+
+	"itemTooltip.dm.generic.health" : "Buhay: %.1f / %.1f (%.2f%%)",
+	"itemTooltip.dm.generic.ammo" : "Bala: %s",
+
+	"itemTooltip.dm.cannon_turret.line1" : "Abot: 3-30 bloke",
+	"itemTooltip.dm.cannon_turret.line2" : "Arko: X: ±360° | Y: -20° hanggang 22.5°",
+	"itemTooltip.dm.cannon_turret.line3" : "Tagal ng Pagkarga: 5 segundo",
+
+	"itemTooltip.dm.ballista.line1" : "Abot: 20 bloke",
+	"itemTooltip.dm.ballista.line2" : "Arko: X: ±360° | Y: ±20°",
+	"itemTooltip.dm.ballista.line3" : "Tagal ng Pagkarga: 2.5 segundo",
+
+	"itemTooltip.dm.mg_turret.line1" : "Abot: 25 bloke",
+	"itemTooltip.dm.mg_turret.line2" : "Arko: X: ±360° | Y: -27.5° hanggang +90°",
+	"itemTooltip.dm.mg_turret.line3" : "Tagal ng Pagkarga: 0.15 segundo (kada bugso) | 3.75 segundo (pagitan ng putok)",
+
+	"itemTooltip.dm.aa_turret.line1" : "Abot: 8-96 bloke",
+	"itemTooltip.dm.aa_turret.line2" : "Arko: X: ±360° | Y: 0° hanggang +90°",
+	"itemTooltip.dm.aa_turret.line3" : "Tagal ng Pagkarga: 10 segundo",
+
+	"itemTooltip.dm.flame_turret.line1" : "Abot: 2-10 bloke",
+	"itemTooltip.dm.flame_turret.line2" : "Arko: X: ±360° | Y: -30° hanggang +22.5°",
+	"itemTooltip.dm.flame_turret.line3" : "Tagal ng Pagkarga: 1 segundo",
+
+	"itemTooltip.dm.missile_turret.line1" : "Abot: 64 bloke",
+	"itemTooltip.dm.missile_turret.line2" : "Arko: X: ±360° | Y: ±12°",
+	"itemTooltip.dm.missile_turret.line3" : "Tagal ng Pagkarga: 0.34 segundo (kada bugso) | 5 segundo (pagitan ng putok)",
+
+	"itemTooltip.dm.pellet_turret.line1" : "Abot: 10 bloke",
+	"itemTooltip.dm.pellet_turret.line2" : "Arko: X: ±360° | Y: ±30°",
+	"itemTooltip.dm.pellet_turret.line3" : "Tagal ng Pagkarga: 2 segundo",
+
+	"itemTooltip.dm.dirt_turret.line1" : "Abot: 8 bloke",
+	"itemTooltip.dm.dirt_turret.line2" : "Arko: X: ±360° | Y: -7° hanggang +7°",
+	"itemTooltip.dm.dirt_turret.line3" : "Tagal ng Pagkarga: 2.5 segundo",
+
+	"itemTooltip.dm.trebuchet_platform.line1" : "Abot: 16-128 bloke",
+	"itemTooltip.dm.trebuchet_platform.line2" : "Arko: X: ±360° | Y: -90° hanggang +90°",
+	"itemTooltip.dm.trebuchet_platform.line3" : "Tagal ng Pagkarga: 15 segundo",
+	"itemTooltip.dm.trebuchet_platform.warn1": "Kailangan ng 3 bloke ng bakanteng espasyo sa ibabaw para makaatake",
+
+	"entity.dm.anti_tank_hawkins" : "(Binato) Minang Pangontra sa Tangke - Hawkins",
+
+	"entity.dm.cannon_turret" : "Kanyon",
+	"entity.dm.cannonball" : "Bola ng Kanyon",
+
+	"entity.dm.ballista" : "Ballista",
+	"entity.dm.ballista_bolt" : "Palaso ng Ballista",
+
+	"entity.dm.mg_turret" : "Machine Gun",
+	"entity.dm.mg_bullet" : "Bala ng MG",
+
+	"entity.dm.aa_turret": "Pangontrang Himpapawid",
+	"entity.dm.flak_projectile": "Panudlang Paputok",
+
+	"entity.dm.flame_turret": "Tagabuga ng Apoy",
+	"entity.dm.flammable_aerosol": "Pampaliyab na Aerosol",
+
+	"entity.dm.missile_turret": "Taga-tira ng Misil",
+	"entity.dm.micro_missile": "Maliit na Misil",
+
+	"entity.dm.pellet_turret": "Tagahagis ng Bulitas",
+	"entity.dm.flint_pellet": "Bulitas na Puyusan",
+
+	"entity.dm.dirt_turret": "Lupang Tore",
+	"entity.dm.block_projectile": "Blokeng Panudla",
+
+	"entity.dm.trebuchet_platform": "Trebuket",
+
+	"death.attack.bolt_head" : "Natusok hanggang mamatay si %1$s sa nakausling ulo ng palaso sa lupa.",
+	"death.attack.bolt_head.player" : "Nakaapak si %1$s ng ulo ng palaso habang nakikipaglaban kay %2$s.",
+
+	"death.attack.electricity": "Natutunan ni %1$s sa masakit na paraan na dumadaloy pala ang kuryente sa kwarts.",
+	"death.attack.electricity.player": "Pinakumbinsi ni %2$s si %1$s na bumitaw sa pamamagitan ng kuryente.",
+
+	"death.attack.secondary_explosion": "Namatay si %1$s dahil sa pangalawang pagsabog.",
+	"death.attack.secondary_explosion.player": "Namatay si %1$s habang nakatayo malapit kay %2$s.",
+
+	"death.attack.thrown_flame": "Niluto ni %2$s si %1$s.",
+	"death.attack.thrown_flame.player": "Naging abo si %1$s dahil kay %2$s.",
+
+	"death.attack.flint_pellet": "Nainis si %2$s dahil kay %1$s.",
+	"death.attack.flint_pellet.player": "Isang maswerteng tirang bulitas mula kay %2$s ang tumama at pumatay kay %1$s.",
+
+	"death.attack.landmine": "Nakaapak si %1$s ng nakalimutang minang panlupa at sumabog.",
+	"death.attack.landmine.player": "Nilabag ni %2$s ang Kasunduang Ottawa para lang mapatay si %1$s.",
+
+	"death.attack.thrown_landmine": "Nagkapira-piraso si %1$s dahil sa lumilipad na minang panlupa.",
+	"death.attack.thrown_landmine.player": "Pinasabog hanggang magkapira-piraso ni %2$s si %1$s.",
+
+	"subtitles.turret.remove.metal" : "Tinanggal ang metal na tore",
+	"subtitles.turret.remove.wood" : "Tinanggal ang kahoy na tore",
+	"subtitles.turret.remove.dirt" : "Tinanggal ang lupang tore",
+
+	"subtitles.turret.iron.repair" : "Kinumpuni ang bakal na tore",
+	"subtitles.turret.bow.repair" : "Kinumpuni ang tore ng pana",
+	"subtitles.turret.leather.repair" : "Tinahi ang tagping katad",
+	"subtitles.turret.wood.repair" : "Kinumpuni ang kahoy na tore",
+	"subtitles.turret.dirt.repair" : "Kinumpuni ang lupang tore",
+
+	"subtitles.generic.impact.bullet.default" : "Tumama ang bala",
+	"subtitles.generic.impact.bullet.flesh" : "Tumama ang bala sa nilalang",
+	"subtitles.generic.impact.bullet.glass" : "Tumama ang bala sa salamin",
+	"subtitles.generic.impact.bullet.grainy" : "Tumama ang bala sa mabutil na bloke",
+	"subtitles.generic.impact.bullet.metal" : "Tumama ang bala sa metal",
+	"subtitles.generic.impact.bullet.stone" : "Tumama ang bala sa bato",
+	"subtitles.generic.impact.bullet.wood" : "Tumama ang bala sa kahoy",
+	"subtitles.generic.impact.flint_pellet.default" : "Tumama ang bulitas na puyusan",
+
+	"subtitles.generic.rocket.engine.loop": "Umaandar ang makina ng rocket",
+	"subtitles.generic.rocket.explode": "Sumabog ang rocket",
+	"subtitles.generic.missile.explode": "Sumabog ang misil",
+
+	"subtitles.block.landmine.armed": "Na-aktibo ang minang panlupa",
+	"subtitles.block.landmine.disarmed": "Na-disarma ang minang panlupa",
+
+	"subtitles.turret.hurt.metal" : "Napinsala ang metal na tore",
+	"subtitles.turret.hurt.wood" : "Napinsala ang kahoy na tore",
+
+	"subtitles.turret.cannon.hurt" : "Napinsala ang Kanyon",
+	"subtitles.turret.cannon.destroyed" : "Nawasak ang Kanyon",
+	"subtitles.turret.cannon.shoot" : "Pumutok ang Kanyon",
+	"subtitles.turret.ballista.hurt" : "Napinsala ang Ballista",
+	"subtitles.turret.ballista.destroyed" : "Nawasak ang Ballista",
+	"subtitles.turret.ballista.shoot" : "Tumira ang Ballista",
+	"subtitles.turret.mg_turret.hurt" : "Napinsala ang MG",
+	"subtitles.turret.mg_turret.destroyed" : "Nawasak ang MG",
+	"subtitles.turret.mg_turret.shoot" : "Pumutok ang MG",
+
+	"subtitles.turret.aa_turret.hurt" : "Napinsala ang Pangontrang Himpapawid",
+	"subtitles.turret.aa_turret.destroyed" : "Nawasak ang Pangontrang Himpapawid",
+	"subtitles.turret.aa_turret.shoot" : "Pumutok ang Pangontrang Himpapawid",
+	"subtitles.turret.flame_turret.hurt" : "Napinsala ang Tagabuga ng Apoy",
+	"subtitles.turret.flame_turret.destroyed" : "Nawasak ang Tagabuga ng Apoy",
+	"subtitles.turret.flame_turret.shoot.start" : "Naghahanda ang Tagabuga ng Apoy",
+	"subtitles.turret.flame_turret.shoot.loop" : "Bumubuga ang Tagabuga ng Apoy",
+	"subtitles.turret.flame_turret.shoot.end" : "Humihinto ang Tagabuga ng Apoy",
+	"subtitles.turret.missile_turret.hurt" : "Napinsala ang Taga-tira ng Misil",
+	"subtitles.turret.missile_turret.destroyed" : "Nawasak ang Taga-tira ng Misil",
+	"subtitles.turret.missile_turret.shoot" : "Tumira ang Taga-tira ng Misil",
+
+	"subtitles.turret.pellet_turret.hurt" : "Napinsala ang Tagahagis ng Bulitas",
+	"subtitles.turret.pellet_turret.destroyed" : "Nawasak ang Tagahagis ng Bulitas",
+	"subtitles.turret.pellet_turret.shoot" : "Humagis ang Tagahagis ng Bulitas",
+	"subtitles.turret.dirt_turret.hurt" : "Napinsala ang Lupang Tore",
+	"subtitles.turret.dirt_turret.destroyed" : "Nawasak ang Lupang Tore",
+	"subtitles.turret.dirt_turret.shoot" : "Tumira ang Lupang Tore",
+
+	"subtitles.projectile.at_hawkins_throw": "Binato ang Minang Hawkins",
+
+	"subtitles.turret.trebuchet_platform.hurt": "Napinsala ang Trebuket",
+	"subtitles.turret.trebuchet_platform.destroyed": "Nawasak ang Trebuket",
+	"subtitles.turret.trebuchet_platform.shoot": "Humagis ang Trebuket",
+	"subtitles.turret.trebuchet_platform.fail": "Bumara ang Trebuket",
+
+	"tag.item.dm.tier_0_turrets" : "Mga Tore na Antas 0",
+	"tag.item.dm.tier_1_turrets" : "Mga Tore na Antas 1",
+	"tag.item.dm.tier_2_turrets" : "Mga Tore na Antas 2",
+	"tag.item.dm.tier_3_turrets" : "Mga Tore na Antas 3",
+	"tag.item.dm.turrets" : "Mga Tore",
+	"tag.item.dm.equipments" : "Mga Kagamitan",
+	"tag.item.dm.turret_removers" : "Mga Pangtanggal ng Tore",
+	"tag.item.dm.metal_detectors" : "Mga Detektor ng Metal",
+
+	"tag.item.dm.turret_remover_repairable" : "Pangkumpuni ng Pangtanggal ng Tore",
+	"tag.item.dm.iron_metal_detector_repairable" : "Pangkumpuni ng Detektor ng Metal na Bakal",
+	"tag.item.dm.netherite_metal_detector_repairable" : "Pangkumpuni ng Detektor ng Metal na Netherita",
+
+	"tag.item.dm.dirt" : "Mga Lupang Bagay",
+
+	"tag.item.dm.turret_item_ammo.dirt_turret_ammo": "Bala ng Lupang Tore",
+	"tag.item.dm.turret_item_ammo.trebuchet_platform_blacklisted_ammo": "Bawal na Bala ng Trebuket",
+
+	"tag.entity.dm.flying_hostiles" : "Mga Lumilipad na Kalaban",
+	"tag.entity.dm.heavy_entities" : "Mga Mabibigat na Nilalang",
+	"tag.entity.dm.projectiles" : "Mga Panudla ng Hakbang na Pangdepensa",
+	"tag.entity.dm.tier_0_turrets" : "Mga Tore na Antas 0",
+	"tag.entity.dm.tier_1_turrets" : "Mga Tore na Antas 1",
+	"tag.entity.dm.tier_2_turrets" : "Mga Tore na Antas 2",
+	"tag.entity.dm.tier_3_turrets" : "Mga Tore na Antas 3",
+	"tag.entity.dm.turrets" : "Mga Tore",
+
+	"tag.block.dm.dirt" : "Lupang mga Bloke",
+	"tag.block.dm.glass" : "Babasaging Bloke",
+	"tag.block.dm.grainy" : "Mabutil na mga Bloke",
+	"tag.block.dm.greenery" : "Palumpong na mga Bloke",
+	"tag.block.dm.metal" : "Mabakal na mga Bloke",
+	"tag.block.dm.stone" : "Mabatong mga Bloke",
+	"tag.block.dm.traps" : "Blokeng Patibong",
+	"tag.block.dm.wood" : "Kahoy na mga Bloke",
+	"tag.block.dm.electric_fence" : "De-kuryenteng Bakod",
+	"tag.block.dm.explosives" : "Blokeng Sumasabog",
+	"tag.block.dm.landmines" : "Minang Panlupa",
+	"tag.block.dm.metal_detectable" : "Natutuklasang Metal na Bloke",
+
+	"container.dm.turret_assembly_station": "Nagbubuo",
+	"container.dm.workshop": "Gumagawa",
+	"container.dm.fabrication_matrix": "Nagpapabrika",
+
+	"gui.recipebook.all": "Lahat",
+	"gui.recipebook.blueprint": "Plano",
+	"gui.recipebook.close": "Isara",
+	"gui.recipebook.no_recipes": "Walang magagamit na mga resipe",
+
+	"gui.recipebook.tas_turrets": "Mga Tore",
+	"gui.recipebook.tas_parts": "Parte",
+	"gui.recipebook.tas_traps": "Patibong",
+	"gui.recipebook.tas_defense": "Pangdepensa",
+	"gui.recipebook.tas_equipment": "Kagamitan",
+	"gui.recipebook.tas_misc": "Iba't Iba",
+
+	"stat.dm.interact_with_turret_assembly_station": "Interaksyon sa Istasyong Pangbuo ng Tore",
+
+	"commands.playanimation.success.single": "Pinatakbo ang %2$s na animasyon para sa %1$s.",
+	"commands.playanimation.success.multiple": "Pinatakbo ang %1$s na animasyon para sa %2$d na %3$s (nilaktawan ang %4$d na %5$s).",
+	"commands.playanimation.empty_animation": "Walang kahit anong '%1$s' na animasyon ang nasa mga tore.",
+	"commands.playanimation.no_target": "Walang ibinigay na target."
+}

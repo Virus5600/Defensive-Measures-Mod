@@ -1,11 +1,11 @@
-package com.virus5600.defensive_measures.behvaior.block;
+package com.virus5600.defensive_measures.behavior.block;
 
 import net.minecraft.core.dispenser.SpawnEggItemBehavior;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.DispenserBlock;
 
 import com.virus5600.defensive_measures.DefensiveMeasures;
-import com.virus5600.defensive_measures.behvaior.block.dispenser.*;
+import com.virus5600.defensive_measures.behavior.block.dispenser.*;
 import com.virus5600.defensive_measures.block.ModBlocks;
 import com.virus5600.defensive_measures.item.ModItems;
 

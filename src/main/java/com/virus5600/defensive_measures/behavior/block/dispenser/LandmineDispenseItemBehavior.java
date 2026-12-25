@@ -1,4 +1,4 @@
-package com.virus5600.defensive_measures.behvaior.block.dispenser;
+package com.virus5600.defensive_measures.behavior.block.dispenser;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
