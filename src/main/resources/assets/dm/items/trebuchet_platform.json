@@ -1,0 +1,311 @@
+{
+	"model": {
+		"type": "composite",
+		"models": [
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/0"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/1"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/2"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/3"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/4"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/5"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/6"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/7"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/8"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/9"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/10"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/11"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/12"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/13"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/14"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/15"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/16"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/17"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/18"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/19"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/20"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/21"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/22"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/23"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/24"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/25"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/26"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/27"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/28"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/29"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/30"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/31"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/32"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/33"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/34"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/35"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/36"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/37"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/38"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/39"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/40"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/41"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/42"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/43"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/44"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/45"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/46"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/47"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/48"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/49"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/50"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/51"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/52"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/53"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/54"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/55"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/56"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/57"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/58"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/59"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/60"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/61"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/62"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/63"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/64"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/65"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/66"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/67"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/68"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/69"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/70"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/71"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/72"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/73"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/74"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform/75"
+			}
+		]
+	}
+}

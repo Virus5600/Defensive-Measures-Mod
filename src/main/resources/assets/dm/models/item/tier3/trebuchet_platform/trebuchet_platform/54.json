@@ -1,0 +1,80 @@
+{
+	"textures": {
+		"0": "dm:item/trebuchet_platform/trebuchet_platform"
+	},
+	"elements": [
+		{
+			"from": [6.93773, 7.73443, 6.40659],
+			"to": [9.06227, 8.26557, 9.59341],
+			"light_emission": 0,
+			"faces": {
+				"north": {
+					"uv": [0.375, 1.4375, 0.625, 1.5],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [0, 1.4375, 0.375, 1.5],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [1, 1.4375, 1.25, 1.5],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [0.625, 1.4375, 1, 1.5],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [0.625, 1.4375, 0.375, 1.0625],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [0.875, 1.0625, 0.625, 1.4375],
+					"texture": "#0"
+				}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 3.5405, -1.253],
+			"scale": [0.23723, 0.23723, 0.23723]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 3.5405, -1.253],
+			"scale": [0.23723, 0.23723, 0.23723]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 3.51241, -1.23116],
+			"scale": [0.23534, 0.23534, 0.23534]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 3.51241, -1.23116],
+			"scale": [0.23534, 0.23534, 0.23534]
+		},
+		"ground": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 5.76241, -2.73116],
+			"scale": [0.23534, 0.23534, 0.23534]
+		},
+		"gui": {
+			"rotation": [-157.5, 45, -180],
+			"translation": [-3.08995, 2.75959, 5.00536],
+			"scale": [0.37655, 0.37655, 0.37655]
+		},
+		"head": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 19.27481, -6.46231],
+			"scale": [0.47069, 0.47069, 0.47069]
+		},
+		"fixed": {
+			"rotation": [-90, 0, 0],
+			"translation": [0, -10.92462, -26.04962],
+			"scale": [0.94138, 0.94138, 0.94138]
+		}
+	}
+}
