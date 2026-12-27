@@ -1,6 +1,138 @@
 {
-	"parent": "item/generated",
+	"format_version": "1.21.11",
+	"texture_size": [128, 128],
 	"textures": {
-		"layer0": "dm:item/ballista/ballista_bolt"
-	}
+		"particle": "dm:item/ballista/ballista"
+	},
+	"elements": [
+		{
+			"name": "shaft",
+			"from": [7.5, 7.5, -0.25],
+			"to": [8.5, 8.5, 18.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 11.25]},
+			"faces": {
+				"north": {"uv": [2.375, 2.375, 2.5, 2.5], "texture": "#particle"},
+				"east": {"uv": [0, 2.375, 2.375, 2.5], "texture": "#particle"},
+				"south": {"uv": [4.875, 2.375, 5, 2.5], "texture": "#particle"},
+				"west": {"uv": [2.5, 2.375, 4.875, 2.5], "texture": "#particle"},
+				"up": {"uv": [2.5, 2.375, 2.375, 0], "texture": "#particle"},
+				"down": {"uv": [2.625, 0, 2.5, 2.375], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "point",
+			"from": [7.5, 8, 0.075],
+			"to": [8.5, 9, 3.075],
+			"rotation": {"angle": -24, "axis": "x", "origin": [8, 8, 1.075]},
+			"faces": {
+				"north": {"uv": [7.125, 9.125, 7.25, 9.25], "texture": "#particle"},
+				"east": {"uv": [6.75, 9.125, 7.125, 9.25], "texture": "#particle"},
+				"south": {"uv": [7.625, 9.125, 7.75, 9.25], "texture": "#particle"},
+				"west": {"uv": [7.25, 9.125, 7.625, 9.25], "texture": "#particle"},
+				"up": {"uv": [7.25, 9.125, 7.125, 8.75], "texture": "#particle"},
+				"down": {"uv": [7.375, 8.75, 7.25, 9.125], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "point",
+			"from": [7.5, 7, 0.075],
+			"to": [8.5, 8, 3.075],
+			"rotation": {"angle": 24, "axis": "x", "origin": [8, 8, 1.075]},
+			"faces": {
+				"north": {"uv": [0.375, 9.25, 0.5, 9.375], "texture": "#particle"},
+				"east": {"uv": [0, 9.25, 0.375, 9.375], "texture": "#particle"},
+				"south": {"uv": [0.875, 9.25, 1, 9.375], "texture": "#particle"},
+				"west": {"uv": [0.5, 9.25, 0.875, 9.375], "texture": "#particle"},
+				"up": {"uv": [0.5, 9.25, 0.375, 8.875], "texture": "#particle"},
+				"down": {"uv": [0.625, 8.875, 0.5, 9.25], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "point",
+			"from": [8, 7.5, 0.075],
+			"to": [9, 8.5, 3.075],
+			"rotation": {"angle": 24, "axis": "y", "origin": [8, 8, 1.075]},
+			"faces": {
+				"north": {"uv": [5.125, 9.25, 5.25, 9.375], "texture": "#particle"},
+				"east": {"uv": [4.75, 9.25, 5.125, 9.375], "texture": "#particle"},
+				"south": {"uv": [5.625, 9.25, 5.75, 9.375], "texture": "#particle"},
+				"west": {"uv": [5.25, 9.25, 5.625, 9.375], "texture": "#particle"},
+				"up": {"uv": [5.25, 9.25, 5.125, 8.875], "texture": "#particle"},
+				"down": {"uv": [5.375, 8.875, 5.25, 9.25], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "point",
+			"from": [7, 7.5, 0.075],
+			"to": [8, 8.5, 3.075],
+			"rotation": {"angle": -24, "axis": "y", "origin": [8, 8, 1.075]},
+			"faces": {
+				"north": {"uv": [6.125, 9.25, 6.25, 9.375], "texture": "#particle"},
+				"east": {"uv": [5.75, 9.25, 6.125, 9.375], "texture": "#particle"},
+				"south": {"uv": [6.625, 9.25, 6.75, 9.375], "texture": "#particle"},
+				"west": {"uv": [6.25, 9.25, 6.625, 9.375], "texture": "#particle"},
+				"up": {"uv": [6.25, 9.25, 6.125, 8.875], "texture": "#particle"},
+				"down": {"uv": [6.375, 8.875, 6.25, 9.25], "texture": "#particle"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [90, 0, 0],
+			"translation": [0, 3, 1],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [90, 0, 0],
+			"translation": [0, 3, 1],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"firstperson_righthand": {
+			"rotation": [90, 0, 0],
+			"translation": [0, 4, 2.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [90, 0, 0],
+			"translation": [0, 4, 2.5]
+		},
+		"ground": {
+			"translation": [0, -1.75, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"gui": {
+			"rotation": [22.5, 135, 0],
+			"translation": [-0.75, -0.25, 0]
+		},
+		"head": {
+			"rotation": [45, 0, 0],
+			"translation": [0, 5.5, -6.25]
+		},
+		"fixed": {
+			"rotation": [85.5, 0, 0],
+			"translation": [0, 0, -1],
+			"scale": [0.85, 0.85, 0.85]
+		},
+		"on_shelf": {
+			"rotation": [90, 0, 0],
+			"scale": [0.75, 0.75, 0.75]
+		}
+	},
+	"groups": [
+		{
+			"name": "bolt",
+			"origin": [8, 8, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				0,
+				{
+					"name": "point",
+					"origin": [8, 8, 2.075],
+					"scope": 0,
+					"color": 0,
+					"children": [1, 2, 3, 4]
+				}
+			]
+		}
+	]
 }

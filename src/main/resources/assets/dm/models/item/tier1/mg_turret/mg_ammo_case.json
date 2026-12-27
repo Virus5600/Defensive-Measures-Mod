@@ -1,6 +1,86 @@
 {
-	"parent": "item/generated",
+	"format_version": "1.21.11",
+	"texture_size": [64, 64],
 	"textures": {
-		"layer0": "dm:item/machine_gun/mg_ammo_case"
-	}
+		"particle": "dm:item/machine_gun/mg_turret"
+	},
+	"elements": [
+		{
+			"name": "ammo_case",
+			"from": [6.5, 6.5, 6],
+			"to": [7.5, 8.5, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.5, 1, 6.5]},
+			"faces": {
+				"north": {"uv": [12.5, 12.5, 12.75, 13], "texture": "#particle"},
+				"east": {"uv": [11.5, 12.5, 12.5, 13], "texture": "#particle"},
+				"south": {"uv": [13.75, 12.5, 14, 13], "texture": "#particle"},
+				"west": {"uv": [12.75, 12.5, 13.75, 13], "texture": "#particle"},
+				"up": {"uv": [12.75, 12.5, 12.5, 11.5], "texture": "#particle"},
+				"down": {"uv": [13, 11.5, 12.75, 12.5], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo_case",
+			"from": [7.5, 6.5, 6],
+			"to": [9.5, 9.5, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11.15, 2, 6.25]},
+			"faces": {
+				"north": {"uv": [6.5, 12.5, 7, 13.25], "texture": "#particle"},
+				"east": {"uv": [5.5, 12.5, 6.5, 13.25], "texture": "#particle"},
+				"south": {"uv": [8, 12.5, 8.5, 13.25], "texture": "#particle"},
+				"west": {"uv": [7, 12.5, 8, 13.25], "texture": "#particle"},
+				"up": {"uv": [7, 12.5, 6.5, 11.5], "texture": "#particle"},
+				"down": {"uv": [7.5, 11.5, 7, 12.5], "texture": "#particle"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 0.5, -0.5],
+			"scale": [0.99, 0.99, 0.99]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 0.5, -0.5],
+			"scale": [0.99, 0.99, 0.99]
+		},
+		"firstperson_righthand": {
+			"translation": [-1.5, 4.5, 3]
+		},
+		"firstperson_lefthand": {
+			"translation": [-1.5, 4.5, 3]
+		},
+		"ground": {
+			"translation": [0, -3, 0],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"gui": {
+			"rotation": [22.5, 135, 0],
+			"scale": [2.25, 2.25, 2.25]
+		},
+		"head": {
+			"rotation": [0, -90, 0],
+			"translation": [0, 7.75, 0]
+		},
+		"fixed": {
+			"rotation": [-90, 90, 0],
+			"translation": [0, 0, -3.25],
+			"scale": [2.25, 2.25, 2.25]
+		},
+		"on_shelf": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 0, -0.75],
+			"scale": [2.25, 2.25, 2.25]
+		}
+	},
+	"groups": [
+		{
+			"name": "ammo_case",
+			"origin": [9.1502, 7.9994, 7.9165],
+			"scope": 0,
+			"color": 5,
+			"children": [0, 1]
+		}
+	]
 }

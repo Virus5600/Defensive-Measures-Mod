@@ -1,6 +1,103 @@
 {
-	"parent": "item/generated",
+	"format_version": "1.21.11",
+	"texture_size": [128, 128],
 	"textures": {
-		"layer0": "dm:item/cannon/cannon_stand"
-	}
+		"particle": "dm:item/cannon/cannon_turret"
+	},
+	"elements": [
+		{
+			"name": "right_stand",
+			"from": [7.5, 3, 10],
+			"to": [8.5, 12, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.5, 8, 10]},
+			"faces": {
+				"north": {"uv": [3.625, 8.75, 3.75, 9.875], "texture": "#particle"},
+				"east": {"uv": [3.25, 8.75, 3.625, 9.875], "texture": "#particle"},
+				"south": {"uv": [4.125, 8.75, 4.25, 9.875], "texture": "#particle"},
+				"west": {"uv": [3.75, 8.75, 4.125, 9.875], "texture": "#particle"},
+				"up": {"uv": [3.75, 8.75, 3.625, 8.375], "texture": "#particle"},
+				"down": {"uv": [3.875, 8.375, 3.75, 8.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "right_stand",
+			"from": [7.5, 3, 7],
+			"to": [8.5, 7, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.5, 8, 10]},
+			"faces": {
+				"north": {"uv": [9.875, 4.375, 10, 4.875], "texture": "#particle"},
+				"east": {"uv": [9.5, 4.375, 9.875, 4.875], "texture": "#particle"},
+				"south": {"uv": [10.375, 4.375, 10.5, 4.875], "texture": "#particle"},
+				"west": {"uv": [10, 4.375, 10.375, 4.875], "texture": "#particle"},
+				"up": {"uv": [10, 4.375, 9.875, 4], "texture": "#particle"},
+				"down": {"uv": [10.125, 4, 10, 4.375], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "right_stand",
+			"from": [7.525, 7, 1],
+			"to": [8.525, 10, 13],
+			"rotation": {"x": -50, "y": 0, "z": 0, "origin": [8.5, 8, 10]},
+			"faces": {
+				"north": {"uv": [8.375, 1.5, 8.5, 1.875], "texture": "#particle"},
+				"east": {"uv": [6.875, 1.5, 8.375, 1.875], "texture": "#particle"},
+				"south": {"uv": [10, 1.5, 10.125, 1.875], "texture": "#particle"},
+				"west": {"uv": [8.5, 1.5, 10, 1.875], "texture": "#particle"},
+				"up": {"uv": [8.5, 1.5, 8.375, 0], "texture": "#particle"},
+				"down": {"uv": [8.625, 0, 8.5, 1.5], "texture": "#particle"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-140, 0, -180],
+			"translation": [0, 2.5, 1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-140, 0, -180],
+			"translation": [0, 2.5, 1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [-140, 0, -180],
+			"translation": [0, 2.5, 1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-140, 0, -180],
+			"translation": [0, 2.5, 1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [22.5, 135, 0],
+			"translation": [0, 1, 0]
+		},
+		"head": {
+			"translation": [0, 11.25, -5.75]
+		},
+		"fixed": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 1.5, 0],
+			"scale": [0.95, 0.95, 0.95]
+		},
+		"on_shelf": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 1.5, -2.5],
+			"scale": [0.95, 0.95, 0.95]
+		}
+	},
+	"groups": [
+		{
+			"name": "stand",
+			"origin": [8.5, 3, 10],
+			"scope": 0,
+			"color": 2,
+			"children": [0, 1, 2]
+		}
+	]
 }

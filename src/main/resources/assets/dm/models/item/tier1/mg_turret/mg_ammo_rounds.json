@@ -1,6 +1,284 @@
 {
-	"parent": "item/generated",
+	"format_version": "1.21.11",
+	"texture_size": [64, 64],
 	"textures": {
-		"layer0": "dm:item/machine_gun/mg_ammo_rounds"
-	}
+		"particle": "dm:item/machine_gun/mg_turret"
+	},
+	"elements": [
+		{
+			"name": "ammo",
+			"from": [8.855, 7.005, 6.83],
+			"to": [9.195, 7.345, 9.17],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.025, 7.175, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [8.855, 7.405, 6.83],
+			"to": [9.195, 7.745, 9.17],
+			"rotation": {"angle": 24, "axis": "z", "origin": [9.025, 7.4, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [8.70892, 7.76781, 6.83],
+			"to": [9.04892, 8.10781, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 48, "origin": [8.87892, 7.76281, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [8.42653, 8.0368, 6.83],
+			"to": [8.76653, 8.3768, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 70, "origin": [8.59653, 8.0318, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [8.04518, 8.16958, 6.83],
+			"to": [8.38518, 8.50958, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 91.75, "origin": [8.21518, 8.16458, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [7.65157, 8.15114, 6.83],
+			"to": [7.99157, 8.49114, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 112, "origin": [7.82157, 8.14614, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [7.29172, 8.01552, 6.83],
+			"to": [7.63172, 8.35552, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 132, "origin": [7.46172, 8.01052, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [6.99364, 7.69505, 6.83],
+			"to": [7.33364, 8.03505, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 150, "origin": [7.16364, 7.71505, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [6.84298, 7.50814, 6.83],
+			"to": [7.18298, 7.84814, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": 168, "origin": [7.01298, 7.45314, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "ammo",
+			"from": [6.75962, 7.04442, 6.83],
+			"to": [7.09962, 7.38442, 9.17],
+			"rotation": {"x": 0, "y": 0, "z": -177.5, "origin": [6.92962, 7.03942, 7.5]},
+			"faces": {
+				"north": {"uv": [13.5, 6.75, 13.75, 7], "texture": "#particle"},
+				"east": {"uv": [12.75, 6.75, 13.5, 7], "texture": "#particle"},
+				"south": {"uv": [14.5, 6.75, 14.75, 7], "texture": "#particle"},
+				"west": {"uv": [13.75, 6.75, 14.5, 7], "texture": "#particle"},
+				"up": {"uv": [13.75, 6.75, 13.5, 6], "texture": "#particle"},
+				"down": {"uv": [14, 6, 13.75, 6.75], "texture": "#particle"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, -90, 0],
+			"translation": [0, 0.5, 0],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, -90, 0],
+			"translation": [0, 0.5, 0],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, -90, 0],
+			"translation": [3, 1, 0],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -90, 0],
+			"translation": [3, 1, 0],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"ground": {
+			"translation": [0, -3.75, 0],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"gui": {
+			"rotation": [22.5, 135, 0],
+			"translation": [0, 1, 0],
+			"scale": [3, 3, 3]
+		},
+		"head": {
+			"rotation": [0, 0, 38.75],
+			"translation": [-6.5, 6.75, 0],
+			"scale": [4, 4, 4]
+		},
+		"fixed": {
+			"translation": [0, 0, -2.25],
+			"scale": [2.75, 2.75, 2.75]
+		},
+		"on_shelf": {
+			"rotation": [0, -180, 0],
+			"translation": [0, 0, -0.75],
+			"scale": [2.5, 2.5, 2.5]
+		}
+	},
+	"groups": [
+		{
+			"name": "ammo1",
+			"origin": [9.025, 7, 7.5],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				0,
+				{
+					"name": "ammo2",
+					"origin": [9.025, 7.4, 7.5],
+					"scope": 0,
+					"color": 0,
+					"children": [
+						1,
+						{
+							"name": "ammo3",
+							"origin": [9.03145, 7.79523, 7.5],
+							"scope": 0,
+							"color": 0,
+							"children": [
+								2,
+								{
+									"name": "ammo4",
+									"origin": [9.0379, 8.19046, 7.5],
+									"scope": 0,
+									"color": 0,
+									"children": [
+										3,
+										{
+											"name": "ammo5",
+											"origin": [9.0409, 8.58574, 7.5],
+											"scope": 0,
+											"color": 0,
+											"children": [
+												4,
+												{
+													"name": "ammo6",
+													"origin": [9.03366, 8.97377, 7.5],
+													"scope": 0,
+													"color": 0,
+													"children": [
+														5,
+														{
+															"name": "ammo7",
+															"origin": [9.02642, 9.36181, 7.5],
+															"scope": 0,
+															"color": 0,
+															"children": [
+																6,
+																{
+																	"name": "ammo8",
+																	"origin": [9.01919, 9.74985, 7.5],
+																	"scope": 0,
+																	"color": 0,
+																	"children": [
+																		7,
+																		{
+																			"name": "ammo9",
+																			"origin": [9.00839, 10.14499, 7.5],
+																			"scope": 0,
+																			"color": 0,
+																			"children": [
+																				8,
+																				{
+																					"name": "ammo10",
+																					"origin": [9.0147, 10.53304, 7.5],
+																					"scope": 0,
+																					"color": 0,
+																					"children": [9]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
 }

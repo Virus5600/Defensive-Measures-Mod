@@ -1,6 +1,92 @@
 {
-	"parent": "item/generated",
+	"format_version": "1.21.11",
+	"texture_size": [128, 128],
 	"textures": {
-		"layer0": "dm:item/cannon/cannon_base"
-	}
+		"particle": "dm:item/cannon/cannon_turret"
+	},
+	"elements": [
+		{
+			"name": "base",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [2, 2, 4, 2.25], "texture": "#particle"},
+				"east": {"uv": [0, 2, 2, 2.25], "texture": "#particle"},
+				"south": {"uv": [6, 2, 8, 2.25], "texture": "#particle"},
+				"west": {"uv": [4, 2, 6, 2.25], "texture": "#particle"},
+				"up": {"uv": [4, 2, 2, 0], "texture": "#particle"},
+				"down": {"uv": [6, 0, 4, 2], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "stand",
+			"from": [2, 2, 2],
+			"to": [14, 3, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [7, 7.125, 8.5, 7.25], "texture": "#particle"},
+				"east": {"uv": [5.5, 7.125, 7, 7.25], "texture": "#particle"},
+				"south": {"uv": [10, 7.125, 11.5, 7.25], "texture": "#particle"},
+				"west": {"uv": [8.5, 7.125, 10, 7.25], "texture": "#particle"},
+				"up": {"uv": [8.5, 7.125, 7, 5.625], "texture": "#particle"},
+				"down": {"uv": [10, 5.625, 8.5, 7.125], "texture": "#particle"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0, 3.5, 0.75],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0, 3.5, 0.75],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"translation": [-4, 6.5, 4],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"translation": [-4, 6.5, 4],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 2.5, 0],
+			"scale": [0.625, 0.625, 0.625]
+		},
+		"gui": {
+			"rotation": [37.5, 135, 0],
+			"translation": [0, 3.25, 0],
+			"scale": [0.625, 0.625, 0.625]
+		},
+		"head": {
+			"translation": [0, 12, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"fixed": {
+			"rotation": [-90, 0, 0],
+			"translation": [0, 0, -6.5]
+		},
+		"on_shelf": {
+			"rotation": [-90, 0, -180],
+			"translation": [0, 0, 4]
+		}
+	},
+	"groups": [
+		{
+			"name": "base",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "stand",
+			"origin": [8, 1.5, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [1]
+		}
+	]
 }
