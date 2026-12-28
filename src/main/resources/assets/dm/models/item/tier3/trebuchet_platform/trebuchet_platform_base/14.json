@@ -1,6 +1,6 @@
 {
 	"textures": {
-		"0": "dm:item/trebuchet_platform/trebuchet_platform"
+		"particle": "dm:item/trebuchet_platform/trebuchet_platform"
 	},
 	"elements": [
 		{
@@ -10,27 +10,27 @@
 			"faces": {
 				"north": {
 					"uv": [0.125, 1.75, 0.875, 1.875],
-					"texture": "#0"
+					"texture": "#particle"
 				},
 				"east": {
 					"uv": [0, 1.75, 0.125, 1.875],
-					"texture": "#0"
+					"texture": "#particle"
 				},
 				"south": {
 					"uv": [1, 1.75, 1.75, 1.875],
-					"texture": "#0"
+					"texture": "#particle"
 				},
 				"west": {
 					"uv": [0.875, 1.75, 1, 1.875],
-					"texture": "#0"
+					"texture": "#particle"
 				},
 				"up": {
 					"uv": [0.875, 1.75, 0.125, 1.625],
-					"texture": "#0"
+					"texture": "#particle"
 				},
 				"down": {
 					"uv": [1.625, 1.625, 0.875, 1.75],
-					"texture": "#0"
+					"texture": "#particle"
 				}
 			}
 		}

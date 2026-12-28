@@ -233,9 +233,24 @@
 	"tag.item.dm.tier_2_turrets" : "Mga Tore na Antas 2",
 	"tag.item.dm.tier_3_turrets" : "Mga Tore na Antas 3",
 	"tag.item.dm.turrets" : "Mga Tore",
-	"tag.item.dm.equipments" : "Mga Kagamitan",
+	"tag.item.dm.equipment" : "Mga Kagamitan",
 	"tag.item.dm.turret_removers" : "Mga Pangtanggal ng Tore",
 	"tag.item.dm.metal_detectors" : "Mga Detektor ng Metal",
+	"tag.item.dm.benches" : "Mga Pagawaan",
+	"tag.item.dm.blocks" : "Mga Bloke",
+	"tag.item.dm.traps" : "Mga Patibong",
+	"tag.item.dm.anti_personnel_landmines" : "Mga Minang Pangontra sa Tao",
+	"tag.item.dm.anti_tank_landmines" : "Mga Minang Pangontra sa Tangke",
+
+	"tag.item.dm.ballista" : "Ballista",
+	"tag.item.dm.cannon_turret" : "Kanyon",
+	"tag.item.dm.mg_turret" : "Machine Gun",
+
+	"tag.item.dm.aa_turret" : "Pangontrang Himpapawid",
+	"tag.item.dm.flame_turret" : "Tagabuga ng Apoy",
+	"tag.item.dm.missile_turret" : "Taga-tira ng Misil",
+
+	"tag.item.dm.trebuchet_platform" : "Trebuket",
 
 	"tag.item.dm.turret_remover_repairable" : "Pangkumpuni ng Pangtanggal ng Tore",
 	"tag.item.dm.iron_metal_detector_repairable" : "Pangkumpuni ng Detektor ng Metal na Bakal",

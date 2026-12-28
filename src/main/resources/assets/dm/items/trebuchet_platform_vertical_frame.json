@@ -1,0 +1,27 @@
+{
+	"model": {
+		"type": "composite",
+		"models": [
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_vertical_frame/0"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_vertical_frame/1"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_vertical_frame/2"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_vertical_frame/3"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_vertical_frame/4"
+			}
+		]
+	}
+}

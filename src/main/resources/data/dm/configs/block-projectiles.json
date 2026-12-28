@@ -26,9 +26,6 @@
 			},
 			"blocks": [
 				{
-					"block": [ "*" ]
-				},
-				{
 					"block": [ "#minecraft:anvil" ],
 					"gravity": 0.10625,
 					"damage": 10

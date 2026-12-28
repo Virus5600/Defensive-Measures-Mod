@@ -1,0 +1,80 @@
+{
+	"textures": {
+		"particle": "dm:item/trebuchet_platform/trebuchet_platform"
+	},
+	"elements": [
+		{
+			"from": [7.19389, -11.34675, 7.19389],
+			"to": [8.80611, 27.34675, 8.80611],
+			"light_emission": 0,
+			"faces": {
+				"north": {
+					"uv": [3.5625, 11.5625, 3.6875, 14.5625],
+					"texture": "#particle"
+				},
+				"east": {
+					"uv": [3.4375, 11.5625, 3.5625, 14.5625],
+					"texture": "#particle"
+				},
+				"south": {
+					"uv": [3.8125, 11.5625, 3.9375, 14.5625],
+					"texture": "#particle"
+				},
+				"west": {
+					"uv": [3.6875, 11.5625, 3.8125, 14.5625],
+					"texture": "#particle"
+				},
+				"up": {
+					"uv": [3.6875, 11.5625, 3.5625, 11.4375],
+					"texture": "#particle"
+				},
+				"down": {
+					"uv": [3.8125, 11.4375, 3.6875, 11.5625],
+					"texture": "#particle"
+				}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 0, -15.5],
+			"translation": [-1.64657, 0.71928, -0.75],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 0, -15.5],
+			"translation": [-1.64657, 0.71928, -0.75],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 0, -15.5],
+			"translation": [-1.64657, 0.71928, -0.75],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 0, -15.5],
+			"translation": [-1.64657, 0.71928, -0.75],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"ground": {
+			"rotation": [0, 0, -15.5],
+			"translation": [-1.64657, 4.46928, -1.75],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"gui": {
+			"rotation": [-157.5, 60, 164.5],
+			"translation": [-0.44226, -0.46601, 2.40108],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"head": {
+			"rotation": [0, 0, -15.5],
+			"translation": [-1.64657, 11.96928, -2.75],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"fixed": {
+			"rotation": [15.5, -90, 0],
+			"translation": [3.5, 1.43857, -3.79314],
+			"scale": [0.62026, 0.62026, 0.62026]
+		}
+	}
+}

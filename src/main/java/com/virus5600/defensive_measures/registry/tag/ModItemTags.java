@@ -18,7 +18,7 @@ public final class ModItemTags {
 	public static final TagKey<Item> TIER_2_TURRETS = RegistryHelper.createItemTagKey("tier_2_turrets");
 	public static final TagKey<Item> TIER_3_TURRETS = RegistryHelper.createItemTagKey("tier_3_turrets");
 	public static final TagKey<Item> TURRETS = RegistryHelper.createItemTagKey("turrets");
-	public static final TagKey<Item> EQUIPMENTS = RegistryHelper.createItemTagKey("equipments");
+	public static final TagKey<Item> EQUIPMENT = RegistryHelper.createItemTagKey("equipment");
 	public static final TagKey<Item> TURRET_REMOVERS = RegistryHelper.createItemTagKey("turret_removers");
 	public static final TagKey<Item> METAL_DETECTORS = RegistryHelper.createItemTagKey("metal_detectors");
 

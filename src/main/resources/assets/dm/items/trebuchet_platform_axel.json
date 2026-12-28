@@ -1,0 +1,167 @@
+{
+	"model": {
+		"type": "composite",
+		"models": [
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/0"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/1"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/2"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/3"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/4"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/5"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/6"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/7"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/8"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/9"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/10"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/11"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/12"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/13"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/14"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/15"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/16"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/17"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/18"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/19"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/20"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/21"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/22"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/23"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/24"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/25"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/26"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/27"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/28"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/29"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/30"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/31"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/32"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/33"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/34"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/35"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/36"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/37"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/38"
+			},
+			{
+				"type": "model",
+				"model": "dm:item/tier3/trebuchet_platform/trebuchet_platform_axel/39"
+			}
+		]
+	}
+}

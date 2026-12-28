@@ -1,0 +1,80 @@
+{
+	"textures": {
+		"particle": "dm:item/trebuchet_platform/trebuchet_platform"
+	},
+	"elements": [
+		{
+			"from": [7.19389, -2.07643, 7.19389],
+			"to": [8.80611, 18.07643, 8.80611],
+			"light_emission": 0,
+			"faces": {
+				"north": {
+					"uv": [3.5625, 11.5625, 3.6875, 13.125],
+					"texture": "#particle"
+				},
+				"east": {
+					"uv": [3.4375, 11.5625, 3.5625, 13.125],
+					"texture": "#particle"
+				},
+				"south": {
+					"uv": [3.8125, 11.5625, 3.9375, 13.125],
+					"texture": "#particle"
+				},
+				"west": {
+					"uv": [3.6875, 11.5625, 3.8125, 13.125],
+					"texture": "#particle"
+				},
+				"up": {
+					"uv": [3.6875, 11.5625, 3.5625, 11.4375],
+					"texture": "#particle"
+				},
+				"down": {
+					"uv": [3.8125, 11.4375, 3.6875, 11.5625],
+					"texture": "#particle"
+				}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-52.5, 0, 0],
+			"translation": [0, -3.33988, 3.89429],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-52.5, 0, 0],
+			"translation": [0, -3.33988, 3.89429],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"firstperson_righthand": {
+			"rotation": [-52.5, 0, 0],
+			"translation": [0, -3.33988, 3.89429],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-52.5, 0, 0],
+			"translation": [0, -3.33988, 3.89429],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"ground": {
+			"rotation": [-52.5, 0, 0],
+			"translation": [0, 0.41012, 2.89429],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"gui": {
+			"rotation": [-88.48998, 31.81666, 126.04466],
+			"translation": [2.75653, -2.78185, -2.6151],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"head": {
+			"rotation": [-52.5, 0, 0],
+			"translation": [0, 7.91012, 1.89429],
+			"scale": [0.31013, 0.31013, 0.31013]
+		},
+		"fixed": {
+			"rotation": [-90, -37.5, -90],
+			"translation": [-5.78858, -6.67976, -0.5],
+			"scale": [0.62026, 0.62026, 0.62026]
+		}
+	}
+}

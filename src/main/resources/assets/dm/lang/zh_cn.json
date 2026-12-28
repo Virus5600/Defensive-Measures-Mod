@@ -233,9 +233,24 @@
 	"tag.item.dm.tier_2_turrets" : "Tier 2 Turrets",
 	"tag.item.dm.tier_3_turrets" : "Tier 3 Turrets",
 	"tag.item.dm.turrets" : "Turrets",
-	"tag.item.dm.equipments" : "Equipments",
+	"tag.item.dm.equipment" : "Equipment",
 	"tag.item.dm.turret_removers" : "Turret Removers",
 	"tag.item.dm.metal_detectors" : "Metal Detectors",
+	"tag.item.dm.benches" : "Workbenches",
+	"tag.item.dm.blocks" : "Blocks",
+	"tag.item.dm.traps" : "Traps",
+	"tag.item.dm.anti_personnel_landmines" : "Anti-Personnel Landmines",
+	"tag.item.dm.anti_tank_landmines" : "Anti-Tank Landmines",
+
+	"tag.item.dm.ballista" : "Ballista",
+	"tag.item.dm.cannon_turret" : "Cannon Turret",
+	"tag.item.dm.mg_turret" : "MG Turret",
+
+	"tag.item.dm.aa_turret" : "Anti-Air Turret",
+	"tag.item.dm.flame_turret" : "Flame Turret",
+	"tag.item.dm.missile_turret" : "Missile Turret",
+
+	"tag.item.dm.trebuchet_platform" : "Trebuchet Platform",
 
 	"tag.item.dm.turret_remover_repairable" : "Turret Remover Repairable",
 	"tag.item.dm.iron_metal_detector_repairable" : "Iron Metal Detector Repairable",

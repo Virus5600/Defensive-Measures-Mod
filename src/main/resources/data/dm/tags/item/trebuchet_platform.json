@@ -1,5 +1,8 @@
 {
 	"values": [
-		"dm:trebuchet_platform"
+		"dm:trebuchet_platform",
+		"dm:trebuchet_platform_base",
+		"dm:trebuchet_platform_vertical_frame",
+		"dm:trebuchet_platform_axel"
 	]
 }
