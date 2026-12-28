@@ -105,6 +105,9 @@ public class ModItems {
 
 	// TREBUCHET PLATFORM
 	public final static Item TREBUCHET_PLATFORM = registerItem("trebuchet_platform", ModEntities.TREBUCHET_PLATFORM, TrebuchetPlatformItem::new);
+	public final static Item TREBUCHET_PLATFORM_BASE = registerItem("trebuchet_platform_base", TrebuchetPlatformBaseItem::new);
+	public final static Item TREBUCHET_PLATFORM_VERTICAL_FRAME = registerItem("trebuchet_platform_vertical_frame", TrebuchetPlatformVerticalFrameItem::new);
+	public final static Item TREBUCHET_PLATFORM_AXEL = registerItem("trebuchet_platform_axel", TrebuchetPlatformAxelItem::new);
 
 	// ////////// //
 	// EQUIPMENTS //
@@ -390,6 +393,11 @@ public class ModItems {
 			MISSILE_TURRET_COLUMN,
 			MISSILE_TURRET_BATTERY,
 			MISSILE_TURRET_RADAR,
+
+			// TREBUCHET PLATFORM
+			TREBUCHET_PLATFORM_BASE,
+			TREBUCHET_PLATFORM_VERTICAL_FRAME,
+			TREBUCHET_PLATFORM_AXEL,
 
 			// MISC
 			GEAR,
