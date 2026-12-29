@@ -1,0 +1,26 @@
+{
+	"type": "dm:fabmat_shaped",
+	"category": "parts",
+	"pattern": [
+		"ll       ",
+		"pllll    ",
+		"p lillldi",
+		" p d i d ",
+		"ssssd  d ",
+		"iccitc  d",
+		"ssssttdd "
+	],
+	"key": {
+		"t": "minecraft:leather",
+		"d": "minecraft:lead",
+		"c": "minecraft:cobblestone",
+		"i": "minecraft:iron_ingot",
+		"l": "#minecraft:logs",
+		"p": "#minecraft:planks",
+		"s": "#minecraft:wooden_slabs"
+	},
+	"result": {
+		"id": "dm:trebuchet_platform_axel",
+		"count": 1
+	}
+}

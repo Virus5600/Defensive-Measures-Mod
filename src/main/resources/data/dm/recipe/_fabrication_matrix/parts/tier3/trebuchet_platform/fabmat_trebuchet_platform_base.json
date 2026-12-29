@@ -1,0 +1,25 @@
+{
+	"type": "dm:fabmat_shaped",
+	"category": "parts",
+	"pattern": [
+		"     pppd",
+		"     pgpd",
+		"    lllll",
+		"llwwgwwll",
+		"  ssgss  ",
+		" sssssss ",
+		"sssssssss"
+	],
+	"key": {
+		"s": "minecraft:smooth_stone_slab",
+		"g": "dm:gear",
+		"w": "#minecraft:wooden_slabs",
+		"l": "#minecraft:logs",
+		"p": "#minecraft:planks",
+		"d": "minecraft:lead"
+	},
+	"result": {
+		"id": "dm:trebuchet_platform_base",
+		"count": 1
+	}
+}

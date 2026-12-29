@@ -1,0 +1,18 @@
+{
+	"type": "dm:fabmat_shaped",
+	"category": "turrets",
+	"pattern": [
+		" a ",
+		"v v",
+		" b "
+	],
+	"key": {
+		"b": "dm:trebuchet_platform_base",
+		"v": "dm:trebuchet_platform_vertical_frame",
+		"a": "dm:trebuchet_platform_axel"
+	},
+	"result": {
+		"id": "dm:trebuchet_platform",
+		"count": 1
+	}
+}

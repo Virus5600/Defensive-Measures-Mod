@@ -1,0 +1,19 @@
+{
+	"type": "dm:fabmat_shaped",
+	"category": "parts",
+	"pattern": [
+		"   l     ",
+		"  lll    ",
+		"  lll    ",
+		" l l ll  ",
+		" l l l l ",
+		"l  l  l l"
+	],
+	"key": {
+		"l": "#minecraft:logs"
+	},
+	"result": {
+		"id": "dm:trebuchet_platform_vertical_frame",
+		"count": 2
+	}
+}

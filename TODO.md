@@ -1,22 +1,49 @@
-# TODO
+# Defensive Measures — TODO List
 
-## CURRENT TASK
+## Current Ticket: [Implement Trebuchet Platform (#79)](#implement-trebuchet-platform-79)
 
-- [Implement Trebuchet Platform (#79)](#implement-trebuchet-platform-79)
-- [Reduce Projectile Persistence After Block Hit (#76)](#reduce-projectile-persistence-after-block-hit-76)
+- [ ] **Trebuchet Platform Crafting & Parts**
+  - [x] Finalize Fabrication Matrix recipes (`trebuchet_platform_base`, `trebuchet_platform_vertical_frame` with `count: 2`, `trebuchet_platform_axel`, and final `trebuchet_platform` assembly)
+  - [x] Move `fabmat_trebuchet_platform_base.json` into `_fabrication_matrix/parts/tier3/trebuchet_platform/` alongside the other parts
+  - [x] Add Trebuchet part items to `data/dm/tags/item/trebuchet_platform.json` and sync lang entries across `en_us`, `fil_ph`, `ru_ru`, `zh_cn`
+  - [ ] Create recipe advancement for all Trebuchet parts and final assembly.
+  - [ ] Add Trebuchet Platform crafting recipes to the workshop recipe list. 
+  - [ ] Add Trebuchet Platform's flat recipe to the workshop recipe list.
+- [ ] **Long-Range Turret & Projectile Chunk Simulation**
+  - [ ] Add per-dimension `SavedData` registry for long-range turrets (`maxAttackRange > simulationDistance * 16`)
+  - [ ] Issue self-expiring `TicketType` (1 chunk, ~60-tick TTL) on a 20–40 tick cadence when any player is within a registered turret's attack range
+  - [ ] Add short-TTL Ender-Pearl-style chunk ticket + hard flight-time/range cap for long-range projectiles so shots don't freeze mid-air across non-ticking chunks
+  - [ ] Bump `BLOCK_PROJECTILE` `clientTrackingRange` in `ModEntities.java` from `8` (128 blocks) to `10`–`12` (160–192 blocks)
 
 ---
 
-## `TurretItemRetrievedCriterion` - Class
+## Remaining for `v1.2.0-beta`
 
-Change implementation. Make this criterion an advancement trigger for creating
-its first turret.
+- [ ] **[Reduce Projectile Persistence After Block Hit (#76)](#reduce-projectile-persistence-after-block-hit-76)**
+  - [ ] Halve kinetic projectile ground despawn time in `TurretProjectileEntity#tickDespawn()` from `1200` ticks (60s) to `600` ticks (30s)
+- [ ] **Refactor `BaseTurretModel` Core Animations**
+  - [ ] Migrate `setup`, `teardown`, `shoot`, and `death` animations to use the new `Animation` record
+- [ ] **Remaining Tier 3 Turrets**
+  - [ ] Implement **Howitzer** (reusing `IndirectFireTurret` arc-targeting interface)
+- [ ] **Unit Testing (Final Item for `v1.2.0-beta`)**
+  - [ ] Add JUnit test suite covering pure-Java logic (`MathUtil` ballistics, `AttributeValues` cascading config, `CustomShapedRecipePattern`, etc.)
 
-## `TargetPlayerGoal` - Class
+---
 
-Fully implement this class after implementing a UI for the turrets.
+## Backlog & Future Updates
 
-## Update Code to 26.3 for Defensive Measures v1.2.0-beta (#75)
+- [ ] **`TurretItemRetrievedCriterion`** — Rework into an advancement trigger for crafting/creating the player's first turret
+- [ ] **`TargetPlayerGoal`** — Finish full implementation once turret UI is added
+- [ ] **Manual Emplacements Update (Drawing Board)**
+  - [ ] 20mm Oerlikon, Puckle Gun, Hotchkiss Revolving Cannon
+  - [ ] Fun Easter egg: shootable `Cannon Head` arm-cannon (Flint & Steel + string + cannonball) & pompadour head mode
+- [ ] **`v1.5-beta` Roadmap** — Villager variants & structures
+
+---
+
+## Detailed Notes
+
+### Update Code to 26.3 for Defensive Measures v1.2.0-beta (#75)
 
 ## Implement Trebuchet Platform (#79)
 
